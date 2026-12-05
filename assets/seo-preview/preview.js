@@ -6,7 +6,7 @@
   // Goals must be configured in Metrika before they become conversion reports.
   const track = (goal, params = {}) => {
     if (typeof window.ym !== 'function') return;
-    try { window.ym(33578164, 'reachGoal', `seo_preview_${goal}`, params); }
+    try { window.ym(33578164, 'reachGoal', `seo_home_${goal}`, params); }
     catch (_) { /* Analytics must never interrupt navigation. */ }
   };
 
