@@ -57,7 +57,7 @@ h1{margin:0;font-size:85px;line-height:1.04;font-weight:760;letter-spacing:-5px}
   <img class="portrait" src="/assets/images/hero/sergeiurba_2.webp" alt="Сергей Урба">
   <div class="copy"><h1>Сергей Урба</h1><p class="role">Интернет-маркетолог</p>
   <svg class="underline" viewBox="0 0 438 18" aria-hidden="true"><path d="M3 11C105 2 267 2 434 7M7 16C135 8 280 10 404 11" stroke="#2458fa" fill="none" stroke-width="4" stroke-linecap="round"/></svg></div>
-  <p class="footer">Москва · Работа онлайн</p><span class="dot"></span>
+  <p class="footer">Москва</p><span class="dot"></span>
 </main></body></html>'''
 
 ICON_HTML = '''<!doctype html><html><head><meta charset="utf-8"><style>
