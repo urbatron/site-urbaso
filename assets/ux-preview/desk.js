@@ -1,262 +1,157 @@
 (() => {
   'use strict';
-  const narrow = matchMedia('(max-width: 1023px)');
-  const menu = document.querySelector('.menu');
-  const nav = document.getElementById('sections');
-  const closeMenu = () => {
-    menu.hidden = !narrow.matches;
-    menu.setAttribute('aria-expanded', 'false');
-    nav.hidden = narrow.matches;
-  };
-  menu.addEventListener('click', () => {
-    nav.hidden = !nav.hidden;
-    menu.setAttribute('aria-expanded', String(!nav.hidden));
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && narrow.matches && !nav.hidden) {
-      closeMenu();
-      menu.focus();
-    }
-  });
-  document.addEventListener('click', event => {
-    if (narrow.matches && !nav.hidden && !menu.contains(event.target)) closeMenu();
-  });
-  const list = document.querySelector('.choices');
-  const choices = [...document.querySelectorAll('.choice')];
-  const sheets = choices.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
-  let selected = narrow.matches ? -1 : 0;
-  function select(index, focus = false) {
-    selected = index;
-    choices.forEach((btn, i) => {
-      const active = i === index;
-      sheets[i].hidden = !active;
-      btn.tabIndex = narrow.matches || active ? 0 : -1;
-      btn.setAttribute(narrow.matches ? 'aria-expanded' : 'aria-selected', String(active));
-    });
-    if (focus) choices[index].focus({preventScroll:true});
-  }
-  function adapt() {
-    closeMenu();
-    const focused = choices.indexOf(document.activeElement);
-    const mobile = narrow.matches;
-    if (mobile) {
-      list.removeAttribute('role');
-      list.removeAttribute('aria-orientation');
-    } else {
-      list.setAttribute('role', 'tablist');
-      list.setAttribute('aria-orientation', 'vertical');
-    }
-    choices.forEach((btn, i) => {
-      btn.hidden = false;
-      const panel = sheets[i];
-      if (mobile) panel.before(btn);
-      else list.append(btn);
-      btn.removeAttribute(mobile ? 'aria-selected' : 'aria-expanded');
-      if (mobile) btn.removeAttribute('role');
-      else btn.setAttribute('role', 'tab');
-      panel.setAttribute('aria-labelledby', btn.id);
-      panel.setAttribute('role', mobile ? 'region' : 'tabpanel');
-      panel.querySelector('.reselect').hidden = !mobile;
-      panel.querySelector('.case-name').hidden = true;
-    });
-    select(selected < 0 && !mobile ? 0 : selected);
-    if (focused >= 0) choices[focused].focus({preventScroll:true});
-  }
-  adapt();
-  narrow.addEventListener('change', adapt);
 
-  function revealChoice(btn) {
-    const rect = btn.getBoundingClientRect();
-    if (rect.top < 12 || rect.bottom > innerHeight - 135) {
-      btn.scrollIntoView({block:'start'});
-    }
+  // An original paper slip opens its matching description over the same spot.
+  const sheet = document.querySelector('.paper-dialog');
+  if (sheet && typeof sheet.showModal === 'function') {
+    const title = sheet.querySelector('h2');
+    const body = sheet.querySelector('.paper-dialog__body');
+    let origin;
+    document.querySelectorAll('[data-sheet]').forEach(label => {
+      const service = document.getElementById(label.dataset.sheet);
+      const card = label.closest('article');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = card ? 'paper-hit' : 'paper-more';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      if (card) {
+        trigger.setAttribute('aria-label', label.textContent);
+        card.append(trigger);
+      } else {
+        trigger.textContent = label.textContent;
+        label.replaceWith(trigger);
+      }
+      trigger.addEventListener('click', () => {
+        origin = trigger;
+        title.textContent = service.querySelector('h3').textContent;
+        body.replaceChildren(service.querySelector('.seo-service-body').cloneNode(true));
+        sheet.showModal();
+        sheet.scrollTop = 0;
+      });
+    });
+    sheet.addEventListener('click', e => {
+      if (e.target === sheet) sheet.close();
+    });
+    sheet.addEventListener('close', () => origin?.focus({preventScroll: true}));
   }
-  choices.forEach((btn, i) => {
-    btn.addEventListener('click', () => {
-      select(narrow.matches && selected === i ? -1 : i);
-      if (narrow.matches) revealChoice(btn);
+
+  // On narrow screens each note unfolds under its own question. Keep other
+  // open notes in place to avoid moving the user's tap target up the page.
+  const section = document.querySelector('.su-situations-v1');
+  const services = document.getElementById('services');
+  const stack = section.querySelector('.su-situations-v1__tabs');
+  const tabs = [...stack.children];
+  const answer = section.querySelector('.su-situations-v1__answer');
+  const pages = answer.querySelector('.su-situations-v1__panels');
+  const panels = [...pages.children];
+  const mode = matchMedia('(max-width: 1023px)');
+  const phone = matchMedia('(max-width: 767px)');
+  let active = 0;
+  const place = () => {
+    if (phone.matches) services.before(section);
+    else services.after(section);
+  };
+  const select = index => {
+    active = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
     });
-    btn.addEventListener('keydown', event => {
-      if (narrow.matches) return;
-      const keys = {Home:0, End:choices.length-1, ArrowDown:(i+1)%choices.length,
-        ArrowUp:(i+choices.length-1)%choices.length};
-      if (!Object.hasOwn(keys,event.key)) return;
-      event.preventDefault();
-      select(keys[event.key], true);
-      choices[selected].scrollIntoView({block:'nearest'});
+  };
+  // Only clone the paper decoration, never text or element IDs.
+  const shells = panels.map(() => {
+    const node = answer.cloneNode(false);
+    node.append(answer.firstElementChild.cloneNode(true), answer.querySelector('img').cloneNode(true),
+      pages.cloneNode(false));
+    return node;
+  });
+  const arrange = () => {
+    if (mode.matches) {
+      stack.removeAttribute('role');
+      stack.removeAttribute('aria-orientation');
+      answer.hidden = true;
+      tabs.forEach((tab, i) => {
+        tab.removeAttribute('role');
+        tab.removeAttribute('aria-selected');
+        tab.tabIndex = 0;
+        tab.setAttribute('aria-expanded', 'false');
+        panels[i].setAttribute('role', 'region');
+        panels[i].hidden = false;
+        shells[i].hidden = true;
+        shells[i].lastElementChild.append(panels[i]);
+        tab.after(shells[i]);
+      });
+    } else {
+      stack.setAttribute('role', 'tablist');
+      stack.setAttribute('aria-orientation', 'vertical');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('role', 'tab');
+        tab.removeAttribute('aria-expanded');
+        panels[i].setAttribute('role', 'tabpanel');
+        pages.append(panels[i]);
+        shells[i].remove();
+      });
+      answer.hidden = false;
+      select(active);
+    }
+  };
+  tabs.forEach((tab, i) => {
+    tab.style.setProperty('--selected-paper', 'url("' + tab.dataset.activeImage + '")');
+    tab.addEventListener('click', () => {
+      if (!mode.matches) return select(i);
+      active = i;
+      shells[i].hidden = !shells[i].hidden;
+      tab.setAttribute('aria-expanded', String(!shells[i].hidden));
     });
-    const panel = sheets[i];
-    panel.querySelector('.reselect').addEventListener('click', () => {
-      select(-1);
-      btn.focus({preventScroll:true});
-      revealChoice(btn);
+    tab.addEventListener('keydown', e => {
+      if (mode.matches) return;
+      const next = { ArrowUp: i-1, ArrowLeft: i-1, ArrowDown: i+1, ArrowRight: i+1,
+        Home: 0, End: tabs.length-1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length);
+      tabs[active].focus();
     });
-    const copy = panel.querySelector('.copy');
-    const status = panel.querySelector('[role=status]');
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      const sample = panel.querySelector('.message p');
+  });
+  place();
+  arrange();
+  mode.addEventListener('change', arrange);
+  phone.addEventListener('change', place);
+  section.classList.add('has-choices');
+
+  document.querySelectorAll('.draft').forEach(draft => {
+    const button = draft.querySelector('button');
+    const text = draft.querySelector('p');
+    const status = draft.querySelector('[role=status]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(sample.textContent.replaceAll('\u00a0',' '));
-        status.textContent = 'Скопировано';
+        await navigator.clipboard.writeText(text.textContent.replaceAll('\u00a0', ' '));
+        status.textContent = 'Скопировано. Вставьте текст в MAX.';
       } catch {
         const range = document.createRange();
-        range.selectNodeContents(sample);
+        range.selectNodeContents(text);
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        status.textContent = 'Скопируйте выделенный текст вручную';
+        status.textContent = 'Текст выделен. Скопируйте его вручную.';
       }
     });
-    panel.querySelector('.message').addEventListener('toggle', () => {
-      status.textContent = '';
+    draft.addEventListener('toggle', () => { status.textContent = ''; });
+  });
+
+  const desk = document.querySelector('.markup-desk');
+  const controls = document.querySelector('.markup-switch');
+  const caption = desk.querySelector('.markup-sticky span');
+  const original = caption.cloneNode(true);
+  controls.hidden = false;
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      desk.dataset.state = button.dataset.layout;
+      for (const item of controls.children) item.setAttribute('aria-pressed', String(item === button));
+      if (desk.dataset.state === 'before') caption.textContent = 'А где цена?\nНужно\nлистать';
+      else caption.replaceChildren(...original.cloneNode(true).childNodes);
     });
-  });
-  const control = document.querySelector('.switch');
-  const proof = document.querySelector('.proof');
-  control.hidden = false;
-  control.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
-    control.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
-    proof.dataset.state = button.dataset.layout;
-    proof.querySelector('.caption').textContent = button.dataset.layout === 'after'
-      ? 'Кнопку видно сразу под ценой' : 'До кнопки нужно прокрутить';
-  }));
-
-  // Both direct links and browser history must expose the requested content.
-  function follow(hash) {
-    const el = document.getElementById(hash.slice(1));
-    if (!el) return;
-    if (el.matches('details')) el.open = true;
-    const i = choices.indexOf(el);
-    const j = sheets.indexOf(el);
-    if (i !== -1 || j !== -1) select(Math.max(i,j));
-    const target = j !== -1 ? choices[j] : el.matches('details') ? el.querySelector('summary') : el;
-    if (target.tabIndex < 0) target.tabIndex = -1;
-    target.focus({preventScroll:true});
-    const destination = i !== -1 || j !== -1 ? (narrow.matches ? target : list) : el;
-    destination.scrollIntoView({block:'start'});
-  }
-  window.addEventListener('hashchange', () => follow(location.hash));
-  document.addEventListener('click', event => {
-    const a = event.target.closest('a[href^="#"]');
-    if (!a || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (a.hash && a.hash === location.hash) {
-      event.preventDefault();
-      follow(a.hash);
-    }
-  });
-  if (location.hash) follow(location.hash);
-})();
-
-;(() => {
-  const viewer = document.querySelector('.doc-viewer');
-  if (!viewer || typeof viewer.showModal !== 'function') return;
-  const scans = [...document.querySelectorAll('#certificate-list a[data-su-qualification-index]')];
-  const letter = document.querySelector('[data-su-references-open]');
-  const stage = viewer.querySelector('.doc-stage');
-  const status = viewer.querySelector('.doc-status');
-  const heading = viewer.querySelector('#doc-view-title');
-  const count = viewer.querySelector('.doc-counter');
-  const zoom = viewer.querySelector('.doc-zoom');
-  const prev = viewer.querySelector('.doc-prev');
-  const next = viewer.querySelector('.doc-next');
-  const close = viewer.querySelector('.doc-close');
-  const original = viewer.querySelector('.doc-original');
-  let current = null;
-  let opener = null;
-  let activeImage = null;
-
-  function setZoom(large) {
-    stage.classList.toggle('doc-enlarged', large);
-    zoom.textContent = large ? 'Сбросить' : 'Увеличить';
-    stage.scrollTop = stage.scrollLeft = 0;
-  }
-
-  function show(scan) {
-    current = scan;
-    const isLetter = scan === letter;
-    prev.hidden = next.hidden = isLetter;
-    count.textContent = isLetter ? 'Письмо' : (scans.indexOf(scan) + 1) + ' / ' + scans.length;
-    heading.textContent = isLetter ? letter.querySelector('img').alt : scan.textContent.trim();
-    original.href = scan.href;
-    setZoom(false);
-    zoom.disabled = true;
-    stage.querySelector('img')?.remove();
-    status.textContent = 'Загружаю документ…';
-
-    const image = new Image();
-    activeImage = image;
-    image.alt = heading.textContent;
-    image.onload = () => {
-      if (activeImage !== image) return;
-      status.textContent = '';
-      stage.append(image);
-      zoom.disabled = false;
-    };
-    image.onerror = () => {
-      if (activeImage !== image) return;
-      status.textContent = 'Не удалось загрузить документ. Попробуйте открыть оригинал.';
-    };
-    image.src = scan.href;
-  }
-
-  document.querySelectorAll('[data-su-references-open], [data-su-qualification-index]').forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const scan = link === letter ? letter : scans[Number(link.dataset.suQualificationIndex)];
-      if (!scan || scan.href !== link.href) return;
-      event.preventDefault();
-      opener = link;
-      show(scan);
-      viewer.showModal();
-      document.documentElement.classList.add('doc-locked');
-      close.focus({preventScroll: true});
-    });
-  });
-
-  function turn(step) {
-    if (current === letter) return;
-    if (document.activeElement === zoom) stage.focus({preventScroll: true});
-    show(scans[(scans.indexOf(current) + step + scans.length) % scans.length]);
-  }
-
-  prev.addEventListener('click', () => turn(-1));
-  next.addEventListener('click', () => turn(1));
-  zoom.addEventListener('click', () => {
-    const large = !stage.classList.contains('doc-enlarged');
-    setZoom(large);
-    if (large) stage.focus({preventScroll: true});
-  });
-  close.addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', event => {
-    if (event.target !== viewer) return;
-    const bounds = viewer.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
-  });
-  viewer.addEventListener('keydown', event => {
-    if (event.key === 'Tab') {
-      const items = [...viewer.querySelectorAll('button:enabled, a[href], [tabindex="0"]')].filter(el => !el.hidden);
-      const first = items[0], last = items[items.length - 1];
-      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
-        event.preventDefault();
-        (event.shiftKey ? last : first).focus();
-      }
-    } else if (current !== letter && !stage.classList.contains('doc-enlarged') &&
-               !event.altKey && !event.ctrlKey && !event.metaKey &&
-               (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-      event.preventDefault();
-      turn(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-    // Escape closes a native modal; arrow keys pan an enlarged scan.
-  });
-  viewer.addEventListener('close', () => {
-    if (viewer.open) return;
-    activeImage = null;
-    stage.querySelector('img')?.remove();
-    document.documentElement.classList.remove('doc-locked');
-    opener?.focus({preventScroll: true});
-    opener = null;
   });
 })();
