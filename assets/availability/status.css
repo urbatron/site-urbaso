@@ -1,0 +1,74 @@
+/* The booking notice scrolls away with the page; nothing covers the hero. */
+.opening[hidden], [data-opening][hidden] { display: none !important; }
+[data-opening] { overflow-wrap: anywhere; }
+.opening {
+  position: relative;
+  z-index: 31;
+  --rag: calc(100% - 5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 36px);
+  padding: 14px 4vw 21px;
+  color: #fff;
+  background: #0043ee url("/assets/optimized/images/hero/paper-background-1586w-781604c90d96.webp") center / cover;
+  background-blend-mode: multiply;
+  clip-path: polygon(0 0, 100% 0, 100% var(--rag), 96% 99%, 92% var(--rag), 89% 98%, 85% var(--rag),
+    81% 100%, 80% 98%, 73% var(--rag), 71% 98%, 64% var(--rag), 58% 100%, 54% var(--rag),
+    52% 98%, 41% var(--rag), 37% 100%, 35% var(--rag), 28% 98%, 18% var(--rag), 16% 99%,
+    12% var(--rag), 9% 100%, 7% 98%, 3% var(--rag), 0 99%);
+}
+.opening__label, .opening-price {
+  background: #ffce56;
+  color: #141414;
+  clip-path: polygon(0 4%, 98% 0, 97% 15%, 100% 32%, 98% 53%, 99% 75%, 97% 100%,
+    2% 96%, 0 79%, 2% 62%, 0 44%, 2% 27%);
+  transform: rotate(-4deg);
+  padding: 4px 19px 7px;
+  font: 700 clamp(28px, 2.7vw, 38px)/1.1 Caveat, cursive;
+}
+.opening__label { flex: none; max-width: 24%; }
+.opening__title {
+  display: block;
+  font: 750 clamp(20px, 1.65vw, 28px)/1.15 Inter, sans-serif;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.opening__details {
+  display: block;
+  margin-top: 5px;
+  font: 450 clamp(15px, 1.12vw, 18px)/1.35 Inter, sans-serif;
+  text-wrap: pretty;
+}
+.opening-task, .opening-contact {
+  color: #003cd2;
+  font: 650 clamp(23px, 2vw, 28px)/1.06 Caveat, cursive;
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+.opening-task { transform: rotate(-1.5deg); }
+.opening-price {
+  margin: -4px 0 22px -5px;
+  width: fit-content;
+  max-width: 100%;
+  transform: rotate(-2.5deg);
+  font-size: clamp(23px, 2vw, 29px);
+  text-align: center;
+}
+.opening-contact { max-width: 28ch; }
+@media (max-width: 700px) {
+  .opening {
+    display: block;
+    padding: 12px clamp(14px, 4vw, 24px) 18px;
+  }
+  .opening__label {
+    float: left;
+    max-width: 36%;
+    padding: 6px 10px 7px;
+    margin: 3px 12px 4px -3px;
+    font-size: clamp(22px, 6.2vw, 28px);
+  }
+  .opening__title { font-size: clamp(17px, 4.7vw, 21px); text-wrap: pretty; }
+  .opening__details { clear: both; margin-top: 7px; font-size: 14px; }
+  .opening-price { padding-inline: 12px; }
+}

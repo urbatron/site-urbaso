@@ -14,3 +14,6 @@ __pycache__/
 /delete/**/*.[aA][vV][iI]
 /delete/**/*.[wW][mM][vV]
 /delete/**/*.[fF][lL][vV]
+
+# Editable availability notices live on the server, outside releases.
+/assets/availability.json

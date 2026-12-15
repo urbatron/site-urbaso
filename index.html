@@ -59,11 +59,14 @@
   <!-- hero-mobile-preload:end -->
   <link rel="preload" href="/assets/optimized/fonts/inter-variable-core-2eddca9110fa.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/optimized/fonts/caveat-variable-core-601b8fe54929.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/availability.json" as="fetch" crossorigin>
+  <script defer src="/assets/availability/status.js"></script>
   <!-- site-styles:start -->
   <link rel="stylesheet" href="/assets/optimized/site-4ca7607a126e.css">
   <link rel="stylesheet" href="/assets/seo-preview/preview.css?v=363014891bb8">
   <!-- site-styles:end -->
   <link rel="stylesheet" href="/assets/ux-preview/desk.css?v=47d199456b5e">
+  <link rel="stylesheet" href="/assets/availability/status.css">
   <!-- Botfaqtor -->
   <script type="text/javascript">window._ab_id_=152711</script>
   <script src="https://cdn.botfaqtor.ru/one.js"></script>
@@ -376,6 +379,13 @@
 <body class="seo-preview">
   <noscript><div><img src="https://mc.yandex.ru/watch/33578164" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <main id="main-content">
+    <aside class="opening" aria-label="Ближайший старт проекта" hidden>
+      <span class="opening__label" data-opening="label"></span>
+      <div>
+        <strong class="opening__title" data-opening="headline"></strong>
+        <span class="opening__details" data-opening="details"></span>
+      </div>
+    </aside>
     <section id="su-hero-v2" class="su-hero-v2">
       <!-- hero-desktop-prepaint:start -->
       <script>
@@ -479,6 +489,7 @@
                 <h3>Новый сайт может <br class="su-situations-v1__desktop-break">и&nbsp;не&nbsp;понадобиться.</h3><span class="su-situations-v1__line" aria-hidden="true"></span>
                 <p class="su-situations-v1__lead">Сначала найдём, где теряются обращения.</p>
                 <dl><div><dt>Что проверяем</dt><dd>Рекламу, страницы и&nbsp;формы.</dd></div><div><dt>Что делаем сначала</dt><dd>Убираем препятствия для&nbsp;обращения.</dd></div><div><dt>Как оцениваем</dt><dd>По&nbsp;обращениям и&nbsp;их стоимости.</dd></div></dl>
+                <div class="opening-task" data-opening="task" hidden></div>
                 <details class="draft">
                   <summary>Пример сообщения</summary>
                   <p>Сергей, здравствуйте! Вот мой сайт: … На&nbsp;него заходят, но&nbsp;обращений мало. С&nbsp;чего вы бы начали проверку?</p>
@@ -491,6 +502,7 @@
                 <h3>Сначала разберёмся, куда уходит бюджет.</h3><span class="su-situations-v1__line" aria-hidden="true"></span>
                 <p class="su-situations-v1__lead">Проверю, какие переходы дают обращения, а&nbsp;какие только расходуют деньги.</p>
                 <dl><div><dt>Что проверяем</dt><dd>Настройки рекламы, запросы, страницы и&nbsp;аналитику.</dd></div><div><dt>Что делаем сначала</dt><dd>Исправляю ошибки и&nbsp;убираю лишние расходы.</dd></div><div><dt>Как оцениваем</dt><dd>По&nbsp;стоимости и&nbsp;качеству обращений.</dd></div></dl>
+                <div class="opening-task" data-opening="task" hidden></div>
                 <details class="draft">
                   <summary>Пример сообщения</summary>
                   <p>Сергей, здравствуйте! Рекламируем … Бюджет растёт, а&nbsp;обращений мало. Что прислать для&nbsp;разбора рекламы?</p>
@@ -503,6 +515,7 @@
                 <h3>Вы будете понимать, за&nbsp;что платите.</h3><span class="su-situations-v1__line" aria-hidden="true"></span>
                 <p class="su-situations-v1__lead">Покажу, что нашёл, какие изменения предлагаю и&nbsp;зачем они нужны.</p>
                 <dl><div><dt>Что проверяем</dt><dd>Текущие настройки, доступы и&nbsp;результаты прошлых работ.</dd></div><div><dt>Что делаем сначала</dt><dd>Согласуем понятный план и&nbsp;приоритеты.</dd></div><div><dt>Как оцениваем</dt><dd>По&nbsp;выполненным задачам и&nbsp;изменениям в&nbsp;обращениях.</dd></div></dl>
+                <div class="opening-task" data-opening="task" hidden></div>
                 <details class="draft">
                   <summary>Пример сообщения</summary>
                   <p>Сергей, здравствуйте! Хочу понимать, как мы будем согласовывать задачи и&nbsp;проверять результат. Можете показать пример отчёта?</p>
@@ -515,6 +528,7 @@
                 <h3>Сарафан можно усилить.</h3><span class="su-situations-v1__line" aria-hidden="true"></span>
                 <p class="su-situations-v1__lead">Посмотрим, как новые клиенты ищут ваши услуги.</p>
                 <dl><div><dt>Что проверяем</dt><dd>Спрос, конкурентов и&nbsp;ваши площадки в&nbsp;интернете.</dd></div><div><dt>Что делаем сначала</dt><dd>Выбираю канал и&nbsp;готовлю страницу для&nbsp;обращений.</dd></div><div><dt>Как оцениваем</dt><dd>По&nbsp;новым обращениям и&nbsp;их стоимости.</dd></div></dl>
+                <div class="opening-task" data-opening="task" hidden></div>
                 <details class="draft">
                   <summary>Пример сообщения</summary>
                   <p>Сергей, здравствуйте! Занимаемся … Сейчас клиенты приходят по&nbsp;рекомендациям. Где ещё искать заказы в&nbsp;нашей нише?</p>
@@ -629,6 +643,7 @@
             <h3 id="seo-price-title">Полное ведение<br> интернет-маркетинга</h3>
             <p class="seo-price-value">50 000 <span>руб. в&nbsp;месяц</span></p>
             <p>Состав работ и&nbsp;очередность задач согласуем под ваш проект. Начинаем с&nbsp;того, что важнее для сайта, рекламы и&nbsp;обращений.</p>
+            <div class="opening-price" data-opening="price" hidden></div>
             <a class="seo-button" href="https://max.ru/u/f9LHodD0cOImawc4XeSPOLIWIdQ-v4U2n5ycMVbsqOLhInzaD7ucwQDbaIM" target="_blank" rel="noopener noreferrer">Обсудить проект</a>
           </aside>
         </div>
@@ -968,6 +983,7 @@
           <div class="su-contacts-v1__message">
             <h3>Или напишите<br> в&nbsp;MAX</h3>
             <p>Расскажите о&nbsp;задаче<br> или пришлите ссылку на&nbsp;сайт.</p>
+            <div class="opening-contact" data-opening="contact" hidden></div>
             <a class="su-contacts-v1__max" href="https://max.ru/u/f9LHodD0cOImawc4XeSPOLIWIdQ-v4U2n5ycMVbsqOLhInzaD7ucwQDbaIM" target="_blank" rel="noopener noreferrer">Написать в&nbsp;MAX</a>
           </div>
         </div>
