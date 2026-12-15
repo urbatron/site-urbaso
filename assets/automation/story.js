@@ -46,6 +46,29 @@
   select(0);
   list.hidden = false;
 
+  // Switch between two outputs of the same fictitious client record.
+  const docSwitch = workshop.querySelector('.docs-switch');
+  const docChoices = [...docSwitch.children];
+  const previewDoc = selected => {
+    for (const choice of docChoices) {
+      choice.setAttribute('aria-pressed', String(choice === selected));
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== selected;
+    }
+  };
+  docChoices.forEach(choice => choice.addEventListener('click', () => previewDoc(choice)));
+  previewDoc(docChoices[0]);
+  docSwitch.hidden = false;
+
+  const report = workshop.querySelector('.night-report');
+  const fold = report.querySelector('.night-fold');
+  fold.hidden = false;
+  fold.addEventListener('click', () => {
+    const summary = report.querySelector('summary');
+    report.open = false;
+    summary.focus({preventScroll: true});
+    summary.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  });
+
   // This is a local example. No calls, storage or real customer data.
   const buttons = workshop.querySelector('.call-buttons');
   const status = workshop.querySelector('.call-slip strong');

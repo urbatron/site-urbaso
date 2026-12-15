@@ -147,7 +147,7 @@
       "name": "Полное ведение интернет-маркетинга",
       "serviceType": "Интернет-маркетинг",
       "url": "https://urbaso.ru/#work-format",
-      "description": "Полное ведение интернет-маркетинга за 50 000 руб. в месяц. Состав работ и очередность задач согласуем под проект.",
+      "description": "Все работы по сайту, рекламе и автоматизации входят в полное ведение за 50 000 руб. в месяц.",
       "provider": {
         "@id": "https://urbaso.ru/#sergey-urba"
       },
@@ -160,7 +160,7 @@
         "url": "https://urbaso.ru/#work-format",
         "price": "50000",
         "priceCurrency": "RUB",
-        "description": "Полное ведение интернет-маркетинга, стоимость за месяц. Состав работ согласуется под проект.",
+        "description": "Полное ведение интернет-маркетинга за месяц, включая разработку и настройку автоматизации.",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
           "price": "50000",
@@ -358,7 +358,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/automation/story.css?v=9cc77aac7840">
+  <link rel="stylesheet" href="/assets/automation/story.css?v=a293d8ebb40e">
 </head>
 <body class="seo-preview">
   <main id="main-content">
@@ -530,28 +530,90 @@
       <div class="atelier-wrap">
         <header class="atelier-intro">
           <h2 id="atelier-title">Автоматизация</h2>
+          <p class="atelier-rate"><strong>Уже входит в&nbsp;50&nbsp;000&nbsp;р. в&nbsp;месяц</strong><span>Без доплат за&nbsp;автоматизацию</span></p>
         </header>
 
         <div class="atelier-tabs" aria-label="Примеры автоматизации" role="tablist" hidden>
-          <button type="button" id="case-call" aria-controls="story-call">CRM пансионата</button>
+          <button type="button" id="case-docs" aria-controls="story-docs">CRM и&nbsp;документы</button>
+          <button type="button" id="case-sms" aria-controls="story-sms">SMS-напоминания</button>
+          <button type="button" id="case-call" aria-controls="story-call">Telegram</button>
           <button type="button" id="case-post" aria-controls="story-post">Статьи на&nbsp;сайте</button>
           <button type="button" id="case-ads" aria-controls="story-ads">Яндекс Директ</button>
           <button type="button" id="case-tools" aria-controls="story-tools">Semora</button>
           <button type="button" id="case-sales" aria-controls="story-sales">Отдел продаж</button>
         </div>
 
+        <article class="atelier-story" id="story-docs">
+          <div class="atelier-copy">
+            <p class="atelier-note">CRM для&nbsp;документов</p>
+            <h3>Одна карточка на&nbsp;все документы клиента</h3>
+            <p>Я&nbsp;разработал для&nbsp;компании личный кабинет под&nbsp;её договоры и&nbsp;порядок работы. Сотрудник один раз вносит данные клиента, выбирает услугу, указывает сроки и&nbsp;стоимость. CRM заполняет договор по&nbsp;шаблону компании и&nbsp;сама пишет сумму прописью.</p>
+            <p>Даже неполную карточку можно сохранить. Позже сотрудник находит её по&nbsp;фамилии или&nbsp;номеру договора, исправляет или&nbsp;дополняет данные и&nbsp;скачивает готовые документы в&nbsp;Word.</p>
+          </div>
+          <div class="atelier-art docs-art">
+            <div class="docs-file">
+              <div class="docs-head"><b>Карточка клиента</b><span>Пример</span></div>
+              <dl>
+                <div><dt>Клиент</dt><dd>Анна К.</dd></div>
+                <div><dt>Договор</dt><dd>№ 104 от&nbsp;1 марта</dd></div>
+                <div><dt>Услуга</dt><dd>Обслуживание</dd></div>
+              </dl>
+              <div class="docs-switch" role="group" aria-label="Пример документа из одной карточки" hidden>
+                <button type="button" aria-pressed="true" aria-controls="contract-sample">Договор</button>
+                <button type="button" aria-pressed="false" aria-controls="annex-sample">Допсоглашение</button>
+              </div>
+            </div>
+            <div class="docs-print" aria-live="polite">
+              <div id="contract-sample">
+                <b>Договор № 104</b>
+                <p>С&nbsp;1 марта стоимость обслуживания составляет <strong>15&nbsp;000&nbsp;р.</strong> (пятнадцать тысяч рублей) в&nbsp;месяц.</p>
+              </div>
+              <div id="annex-sample">
+                <b>Допсоглашение к&nbsp;договору № 104</b>
+                <p>С&nbsp;1 июня стоимость обслуживания составляет <strong>17&nbsp;000&nbsp;р.</strong> (семнадцать тысяч рублей) в&nbsp;месяц.</p>
+              </div>
+            </div>
+          </div>
+          <p class="atelier-foot"><b>Если изменилась стоимость</b> Достаточно указать новый тариф и&nbsp;даты. CRM возьмёт реквизиты из&nbsp;карточки, подставит номер исходного договора и&nbsp;подготовит дополнительное соглашение. Оба документа останутся под&nbsp;рукой.</p>
+        </article>
+
+        <article class="atelier-story" id="story-sms">
+          <div class="atelier-copy">
+            <p class="atelier-note">SMS-напоминания</p>
+            <h3>Как&nbsp;напомнить о&nbsp;себе, если клиент взял паузу</h3>
+            <p>Человек позвонил, узнал условия и&nbsp;отложил решение. Менеджеру пришлось бы поставить напоминание и&nbsp;через месяц искать переписку. Для&nbsp;таких обращений я&nbsp;написал сервис, который сам планирует и&nbsp;отправляет SMS.</p>
+            <p>В&nbsp;этом проекте сообщения уходят через 30, 60 и&nbsp;90&nbsp;дней. Если клиент сначала позвонил, а&nbsp;потом оставил заявку с&nbsp;того же номера, график остаётся прежним. Вторую серию сообщений он&nbsp;не получит.</p>
+          </div>
+          <div class="atelier-art sms-art">
+            <div class="sms-plan">
+              <div class="sms-head"><b>График SMS</b><span>Пример</span></div>
+              <ol>
+                <li><b>1 марта</b><span>Звонок и&nbsp;заявка с&nbsp;сайта</span></li>
+                <li><b>31 марта</b><span>Первое напоминание</span></li>
+                <li><b>30 апреля</b><span>Второе сообщение</span></li>
+                <li><b>30 мая</b><span>Последнее сообщение</span></li>
+              </ol>
+            </div>
+            <div class="sms-bubble">
+              <b>SMS · 31 марта</b>
+              <p>Анна, добрый день! Вы&nbsp;спрашивали об&nbsp;условиях обслуживания. Если вопрос ещё актуален, можем уточнить свободные даты.</p>
+            </div>
+          </div>
+          <p class="atelier-foot"><b>Что&nbsp;контролирует менеджер</b> В&nbsp;очереди видны текст и&nbsp;дата следующей отправки. Отдельные номера можно исключить. Сервис следит за&nbsp;дневным и&nbsp;месячным лимитами и&nbsp;показывает причину, если отправка остановлена.</p>
+        </article>
+
         <article class="atelier-story" id="story-call">
           <div class="atelier-copy">
-            <p class="atelier-note">CRM для&nbsp;пансионата</p>
+            <p class="atelier-note">Уведомления в&nbsp;Telegram</p>
             <h3>Оценить звонок, не&nbsp;выходя из&nbsp;Telegram</h3>
-            <p>Для&nbsp;пансионата я&nbsp;разработал CRM, которая собирает звонки и&nbsp;заявки с&nbsp;сайта. Руководителю важно отличать будущих клиентов от&nbsp;случайных звонков, но&nbsp;для этого ему не&nbsp;нужно открывать CRM.</p>
-            <p>Бот присылает в&nbsp;чат карточку обращения и&nbsp;запись разговора, если она есть. Руководитель нажимает одну кнопку. CRM сохраняет оценку даже при повторном звонке.</p>
+            <p>Из&nbsp;отчёта по&nbsp;рекламе видно, сколько было звонков. Но&nbsp;кто из&nbsp;звонивших хотел сделать заказ? Я&nbsp;связал телефонию, заявки с&nbsp;сайта и&nbsp;CRM с&nbsp;Telegram, чтобы руководитель мог оценивать обращения прямо в&nbsp;чате.</p>
+            <p>Бот по&nbsp;очереди присылает карточки без оценки. В&nbsp;каждой есть текст заявки или&nbsp;ссылка на&nbsp;запись звонка, если она доступна. Одним нажатием руководитель отмечает, насколько клиент готов к&nbsp;заказу.</p>
           </div>
           <div class="atelier-art call-art">
             <div class="call-chat">
               <div class="call-head">
                 <svg aria-hidden="true" viewBox="0 0 42 42" width="40" height="40"><circle cx="21" cy="21" r="21" fill="#249bde"/><path fill="#fff" d="M8 20 32 10q2-.7 1.5 2l-4 19q-.3 2-2.5.8l-9-6.3q-1-.9.4-2.3l9-8-12.5 8.1-7-2q-1.6-.6.1-1.3"/></svg>
-                <span>Звонки пансионата<small>Telegram · пример</small></span>
+                <span>Новые обращения<small>Telegram · пример</small></span>
               </div>
               <div class="call-paper">
                 <b>Входящий звонок</b>
@@ -568,48 +630,145 @@
             <div class="call-slip"><span>Карточка в&nbsp;CRM</span><strong role="status">Без оценки</strong></div>
             <p class="call-hint" hidden>Выберите статус</p>
           </div>
-          <p class="atelier-foot"><b>После обращения</b> CRM сама планирует SMS-напоминания клиенту через 30, 60 и&nbsp;90&nbsp;дней. Для&nbsp;договора и&nbsp;дополнительного соглашения сотрудник заполняет одну анкету. Система подставляет данные в&nbsp;оба документа.</p>
+          <p class="atelier-foot"><b>Что&nbsp;остаётся в&nbsp;CRM</b> Оценка сразу сохраняется за&nbsp;номером клиента. Повторный звонок её не&nbsp;сбрасывает, а&nbsp;если руководитель изменит решение, в&nbsp;истории будет видно, когда и&nbsp;как поменялась оценка.</p>
         </article>
 
         <article class="atelier-story" id="story-post">
           <div class="atelier-copy">
             <p class="atelier-note">Автопубликация статей</p>
-            <h3>Клиент ещё не&nbsp;позвонил, а&nbsp;ответ уже нашёл</h3>
-            <p>В&nbsp;прайсе указано 530&nbsp;×&nbsp;8&nbsp;мм. Что&nbsp;означают 8&nbsp;мм: заводскую толщину стенки или&nbsp;результат замера после эксплуатации? Из&nbsp;такого вопроса получается полезная статья о&nbsp;том, где измерить толщину стенки и&nbsp;что запросить у&nbsp;поставщика.</p>
-            <p>Я&nbsp;задаю темы, оформление и&nbsp;график. Мой сервис учитывает предыдущие публикации, собирает текст, обложку, иллюстрации и&nbsp;SEO-поля, размещает статью на&nbsp;сайте и&nbsp;возвращает мне ссылку.</p>
+            <h3>Три компании, три разных блога</h3>
+            <p>Покупатель труб хочет проверить толщину стенки. Педагогу важно понять, почему свистит микрофон. Заказчику металлоизделий интересно, почему после сварки раму может повести. С&nbsp;таких вопросов начинается подбор тем.</p>
+            <p>Для&nbsp;каждого сайта я&nbsp;задаю тематику, оформление и&nbsp;график. Мой сервис учитывает предыдущие публикации, готовит текст, обложку, иллюстрации и&nbsp;описание для&nbsp;поиска. Сам размещает статью в&nbsp;нужном разделе и&nbsp;присылает мне ссылку.</p>
           </div>
           <div class="atelier-art post-art">
             <div class="post-list">
-              <p>Статьи на&nbsp;сайте клиента</p>
-              <a href="https://trub-bu.ru/kak-proverit-tolshchinu-stenki-truby-bu-01a2471e87737343b9445fa4aed08245.html" target="_blank" rel="noopener noreferrer">Как&nbsp;проверить толщину стенки трубы б/у перед покупкой</a>
-              <a href="https://trub-bu.ru/truby-bu-pod-rezku-raschet-zagotovok-01a2525cee6b736e87ec640ecc7158ea.html" target="_blank" rel="noopener noreferrer">Как&nbsp;заказать трубы б/у под&nbsp;резку и&nbsp;получить нужное количество заготовок</a>
+              <p>Блоги моих клиентов</p>
+              <a href="https://trub-bu.ru/blog-novyij/" target="_blank" rel="noopener noreferrer"><b>Трубы б/у</b><small>Выбор труб и&nbsp;примеры применения</small></a>
+              <a href="https://npfuniton.ru/blog/" target="_blank" rel="noopener noreferrer"><b>УНИТОН</b><small>Слухоречевое оборудование и&nbsp;занятия</small></a>
+              <a href="https://stalitet.ru/blog/" target="_blank" rel="noopener noreferrer"><b>Сталитет</b><small>Сварка и&nbsp;обработка металла</small></a>
             </div>
-            <p class="post-stamp">Автопубликация<br>без доплаты</p>
+            <p class="post-stamp">Откройте любой блог</p>
           </div>
-          <p class="atelier-foot"><b>При полном ведении</b> за&nbsp;автоматическую публикацию статей я&nbsp;не беру доплату. Статьи помогают покупателям найти ваш сайт в&nbsp;Яндексе и&nbsp;Google. Поисковые сервисы с&nbsp;ИИ тоже могут сослаться на&nbsp;такой разбор.</p>
+          <p class="atelier-foot"><b>Что&nbsp;получает бизнес</b> Покупатели находят ответы ещё до&nbsp;звонка. Каждая статья может привести на&nbsp;сайт посетителей из&nbsp;Яндекса и&nbsp;Google, а&nbsp;поисковые сервисы с&nbsp;ИИ могут сослаться на&nbsp;подробный разбор.</p>
         </article>
 
         <article class="atelier-story" id="story-ads">
           <div class="atelier-copy">
             <p class="atelier-note">Мой сервис Semora Direct</p>
-            <h3>Что&nbsp;изменилось в&nbsp;рекламе за&nbsp;ночь</h3>
-            <p><b>Ночью</b> сервис проводит аудит кампаний. Проверяет поисковые запросы, ключевые фразы, минус-фразы и&nbsp;настройки таргетинга. Для&nbsp;каждого проекта я&nbsp;задаю свои правила: что&nbsp;можно исправить автоматически, а&nbsp;что оставить мне на&nbsp;проверку.</p>
-            <p><b>Утром</b> я&nbsp;получаю подробный отчёт по&nbsp;Яндекс Директу и&nbsp;короткую сводку за&nbsp;день: расходы, заявки, их стоимость, ошибки и&nbsp;список изменений. Я&nbsp;решаю, где менять настройки и&nbsp;куда направить бюджет.</p>
+            <h3>Что&nbsp;Иришка успела сделать за&nbsp;ночь</h3>
+            <p>Иришка, мой ИИ-помощник, каждую ночь сверяет статистику Яндекс Директа с&nbsp;данными Метрики. Проверяет, по&nbsp;каким запросам пришли люди, где они оставили заявку и&nbsp;за какие переходы мы заплатили зря.</p>
+            <p>Я&nbsp;задаю для&nbsp;каждого проекта отдельную инструкцию: какие правки разрешены, в&nbsp;каких пределах и&nbsp;когда нужно остановиться. Утром вижу отчёт с&nbsp;цифрами, журнал выполненных изменений и&nbsp;вопросы, по&nbsp;которым решение принимаю сам.</p>
           </div>
           <div class="atelier-art ads-art">
             <div class="ads-log">
-              <div><b>Semora Direct</b><span>Пример проверки</span></div>
-              <p>Компания продаёт трубы</p>
-              <strong>работа на&nbsp;складе труб</strong>
+              <div><b>Semora Direct</b><span>Пример отчёта</span></div>
+              <p>Автосервис · Ночная проверка</p>
+              <strong>Внесла 19 правок</strong>
               <dl>
-                <div><dt>Запрос</dt><dd>Поиск вакансии</dd></div>
-                <div><dt>Минус-фраза</dt><dd>работа на&nbsp;складе</dd></div>
-                <div><dt>Директ</dt><dd>Добавление подтверждено</dd></div>
+                <div><dt>Минус-фразы</dt><dd>добавила 12</dd></div>
+                <div><dt>Новые ключи</dt><dd>добавила 4</dd></div>
+                <div><dt>Ставки</dt><dd>снизила 3</dd></div>
               </dl>
             </div>
-            <p class="ads-note">Ищет работу,<br>а&nbsp;не трубы</p>
+            <p class="ads-note">На&nbsp;проверку:<br>форма на&nbsp;телефоне</p>
           </div>
-          <p class="atelier-foot"><b>Как&nbsp;проверяю результат</b> После добавления минус-фраз сервис заново запрашивает их список у&nbsp;Директа. Если фразы там нет, я&nbsp;увижу ошибку, а&nbsp;не отметку об&nbsp;успешной правке.</p>
+          <details class="night-report">
+            <summary><span class="night-open">Развернуть ночной отчёт</span><span class="night-close">Свернуть ночной отчёт</span></summary>
+            <div class="night-body">
+              <header>
+                <p>Иришка / Semora Direct</p>
+                <h4>Яндекс Директ. Ремонт вариаторов</h4>
+                <p>Демонстрационный отчёт. Данные и&nbsp;изменения приведены для&nbsp;примера.</p>
+              </header>
+              <section>
+                <h5>Результаты за&nbsp;вчера</h5>
+                <div class="night-totals">
+                  <div><b>12&nbsp;000&nbsp;р.</b>расход</div>
+                  <div><b>240</b>кликов</div>
+                  <div><b>15</b>заявок</div>
+                  <div><b>800&nbsp;р.</b>за&nbsp;заявку</div>
+                </div>
+                <p>Проверила 3 кампании, 18 групп и&nbsp;46 объявлений. В&nbsp;среднем клик стоил 50&nbsp;р. Конверсия из&nbsp;клика в&nbsp;заявку составила 6,25&nbsp;%. Учитывала только успешную отправку формы.</p>
+                <p><b>Сравнение с&nbsp;предыдущим днём.</b> Было 14 заявок за&nbsp;12&nbsp;600&nbsp;р., по&nbsp;900&nbsp;р. за&nbsp;заявку. Вчера получили на&nbsp;одну заявку больше и&nbsp;потратили на&nbsp;600&nbsp;р. меньше. Это&nbsp;показатели до&nbsp;сегодняшних ночных правок.</p>
+                <table>
+                  <caption>Расходы по&nbsp;кампаниям</caption>
+                  <thead><tr><th scope="col">Кампания</th><th scope="col">Клики</th><th scope="col">Расход</th><th scope="col">Заявки</th><th scope="col">За&nbsp;заявку</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Поиск · Nissan</th><td>100</td><td>6&nbsp;000&nbsp;р.</td><td>10</td><td>600&nbsp;р.</td></tr>
+                    <tr><th scope="row">Поиск · Mitsubishi</th><td>60</td><td>3&nbsp;600&nbsp;р.</td><td>3</td><td>1&nbsp;200&nbsp;р.</td></tr>
+                    <tr><th scope="row">Рекламная сеть Яндекса</th><td>80</td><td>2&nbsp;400&nbsp;р.</td><td>2</td><td>1&nbsp;200&nbsp;р.</td></tr>
+                  </tbody>
+                </table>
+              </section>
+
+              <section>
+                <h5>Что&nbsp;проверила и&nbsp;исправила</h5>
+                <p class="night-limit"><b>Разрешение на&nbsp;эту ночь</b> Можно добавлять минус-фразы и&nbsp;ключи в&nbsp;существующие группы. Ставки разрешено только снижать, максимум на&nbsp;10&nbsp;% в&nbsp;кампаниях с&nbsp;ручным управлением. Бюджет, географию и&nbsp;сайт не&nbsp;менять.</p>
+                <ol class="night-log">
+                  <li>
+                    <time>01:10</time>
+                    <div><h6>Сверила данные Директа и&nbsp;Метрики</h6>
+                    <p>Проверила счётчик, цель отправки формы, метки и&nbsp;адреса страниц в&nbsp;объявлениях. Сопоставила кампании и&nbsp;страницы входа. У&nbsp;двух объявлений про ремонт конкретной модели ссылка ведёт в&nbsp;общий раздел. Передала на&nbsp;согласование.</p></div>
+                  </li>
+                  <li>
+                    <time>01:24</time>
+                    <div><h6>Добавила 12 минус-фраз</h6>
+                    <p>Выгрузила 684 поисковых запроса за&nbsp;7&nbsp;дней. По&nbsp;запросам о&nbsp;самостоятельном ремонте и&nbsp;покупке запчастей было 27 кликов на&nbsp;1&nbsp;485&nbsp;р. без заявок. Сервис выполняет ремонт и&nbsp;отдельно запчасти не&nbsp;продаёт.</p>
+                    <p>В&nbsp;нужных группах исключила, например, <i>своими руками</i>, <i>скачать инструкцию</i> и <i>купить ремень отдельно</i>. Слово <i>ремень</i> оставила: запрос <i>замена ремня вариатора в&nbsp;сервисе</i> нам подходит.</p></div>
+                  </li>
+                  <li>
+                    <time>01:46</time>
+                    <div><h6>Добавила 4 ключевые фразы</h6>
+                    <p>Нашла запросы с&nbsp;обращениями, по&nbsp;которым объявления срабатывали через автотаргетинг. Проверила их на&nbsp;дубли и&nbsp;пересечения с&nbsp;минус-фразами. Разнесла по&nbsp;группам Nissan и&nbsp;Mitsubishi:</p>
+                    <ul>
+                      <li>ремонт вариатора Nissan Qashqai J11</li>
+                      <li>диагностика вариатора Nissan X-Trail T32</li>
+                      <li>ремонт вариатора Mitsubishi Outlander 3</li>
+                      <li>ремонт вариатора Mitsubishi ASX в&nbsp;Москве</li>
+                    </ul></div>
+                  </li>
+                  <li>
+                    <time>02:05</time>
+                    <div><h6>Снизила ставки для&nbsp;3 фраз</h6>
+                    <p>За&nbsp;14&nbsp;дней стоимость заявки по&nbsp;этим фразам превысила согласованный ориентир 1&nbsp;000&nbsp;р. Изменила ставки только на&nbsp;поиске с&nbsp;ручным управлением.</p>
+                    <ul>
+                      <li>ремонт CVT: с&nbsp;90 до&nbsp;81&nbsp;р.</li>
+                      <li>сервис вариаторов: с&nbsp;80 до&nbsp;74&nbsp;р.</li>
+                      <li>ремонт коробки CVT: со&nbsp;100 до&nbsp;92&nbsp;р.</li>
+                    </ul></div>
+                  </li>
+                  <li>
+                    <time>02:16</time>
+                    <div><h6>Сверила все 19 правок в&nbsp;Директе</h6>
+                    <p>Повторно запросила списки минус-фраз, ключи и&nbsp;ставки. Все 19 изменений совпали с&nbsp;заданием. Сохранила предыдущие и&nbsp;новые значения в&nbsp;журнал. Дневной бюджет прежний.</p></div>
+                  </li>
+                </ol>
+              </section>
+              <section>
+                <h5>Что&nbsp;нашла на&nbsp;посадочных страницах</h5>
+                <p>Сравнила страницы входа за&nbsp;7&nbsp;дней по&nbsp;устройствам, запросам и&nbsp;целям Метрики. Самая заметная потеря обращений на&nbsp;странице ремонта вариаторов.</p>
+                <dl class="night-funnel">
+                  <div><dt>Телефоны</dt><dd>320 визитов, 8 заявок <b>2,5&nbsp;%</b></dd></div>
+                  <div><dt>Компьютеры</dt><dd>100 визитов, 9 заявок <b>9&nbsp;%</b></dd></div>
+                </dl>
+                <p><b>Где теряются обращения.</b> На&nbsp;телефонах 36 посетителей начали заполнять форму и&nbsp;только 8 отправили её. На&nbsp;компьютерах отправили 9 из&nbsp;14. Причину по&nbsp;цифрам установить нельзя.</p>
+                <p><b>Что&nbsp;проверить вручную.</b> Пройти заявку с&nbsp;телефона: проверить ввод номера с&nbsp;кодом страны, подсказки при ошибке, видимость кнопки с&nbsp;открытой клавиатурой и&nbsp;появление подтверждения после отправки.</p>
+                <p><b>Куда направить трафик.</b> Два объявления по&nbsp;Qashqai и&nbsp;Outlander ведут на&nbsp;общую страницу ремонта. Предлагаю направить их на&nbsp;страницы соответствующих моделей и&nbsp;сравнить долю заявок. Ссылки пока не&nbsp;меняла.</p>
+                <p><b>Что&nbsp;изменить на&nbsp;странице.</b> В&nbsp;объявлении для&nbsp;Qashqai обещаем расчёт стоимости ремонта. На&nbsp;странице посетитель видит только кнопку общей консультации. Предлагаю сразу показать, от&nbsp;чего зависит цена, и&nbsp;предложить расчёт по&nbsp;модели и&nbsp;году выпуска. Для&nbsp;такой заявки в&nbsp;Метрике нужна отдельная цель.</p>
+              </section>
+
+              <section>
+                <h5>Что&nbsp;оставила на&nbsp;согласование</h5>
+                <ul>
+                  <li><b>Площадки РСЯ.</b> Из&nbsp;37 площадок выделила три приложения: за&nbsp;7&nbsp;дней 64 клика на&nbsp;1&nbsp;920&nbsp;р., ни одной заявки. Перед исключением стоит сверить звонки, которые не&nbsp;попали в&nbsp;цель формы.</li>
+                  <li><b>География.</b> 11 переходов из&nbsp;других регионов на&nbsp;660&nbsp;р. В&nbsp;семи запросах упомянута Москва. Не&nbsp;исключала все регионы: часть клиентов может планировать поездку в&nbsp;сервис.</li>
+                  <li><b>Автотаргетинг.</b> Из&nbsp;38 переходов по&nbsp;сопутствующим запросам 15 связаны с&nbsp;покупкой агрегата. Предлагаю отдельно проверить эту категорию в&nbsp;группе Mitsubishi, сохранив показы по&nbsp;запросам о&nbsp;ремонте.</li>
+                </ul>
+                <p class="night-limit"><b>Следующая проверка</b> Завтра сверить расход и&nbsp;показы новых ключей. Через неделю сравнить заявки и&nbsp;их стоимость с&nbsp;предыдущей неделей по&nbsp;тем же группам. Отдельно проверить, сохранились ли&nbsp;целевые запросы после добавления минус-фраз.</p>
+              </section>
+            </div>
+            <button type="button" class="night-fold" hidden>Свернуть отчёт</button>
+          </details>
         </article>
 
         <article class="atelier-story" id="story-tools">
@@ -765,7 +924,7 @@
             <p class="seo-eyebrow">Формат сотрудничества</p>
             <h3 id="seo-price-title">Полное ведение<br> интернет-маркетинга</h3>
             <p class="seo-price-value">50 000 <span>руб. в&nbsp;месяц</span></p>
-            <p>Состав работ и&nbsp;очередность задач согласуем под ваш проект. Начинаем с&nbsp;того, что важнее для сайта, рекламы и&nbsp;обращений.</p>
+            <p>Все работы, описанные на&nbsp;сайте, входят в&nbsp;50&nbsp;000&nbsp;р. в&nbsp;месяц. За&nbsp;разработку и&nbsp;настройку автоматизации доплату не&nbsp;беру. Приоритеты согласуем под&nbsp;ваш проект.</p>
             <div class="opening-price" data-opening="price" hidden></div>
             <a class="seo-button" href="https://max.ru/u/f9LHodD0cOImawc4XeSPOLIWIdQ-v4U2n5ycMVbsqOLhInzaD7ucwQDbaIM" target="_blank" rel="noopener noreferrer">Обсудить проект</a>
           </aside>
@@ -1075,7 +1234,7 @@
     </section>
 
     <section class="seo-section seo-faq" id="seo-faq" aria-labelledby="seo-faq-title"><div class="seo-wrap"><p class="seo-eyebrow">Перед началом работы</p><h2 id="seo-faq-title">Вопросы о&nbsp;сотрудничестве</h2><div class="seo-faq-list"><details class="seo-disclosure" id="faq-1"><summary>Что входит в&nbsp;работу интернет-маркетолога?</summary><div class="seo-disclosure-body"><p>Работа с&nbsp;сайтом, рекламой, поисковым продвижением, содержанием и&nbsp;аналитикой. Сначала определяем задачи проекта, затем согласуем направления и&nbsp;очередность работ.</p></div></details>
-<details class="seo-disclosure" id="faq-2"><summary>Сколько стоит полное ведение проекта?</summary><div class="seo-disclosure-body"><p>Полное ведение интернет-маркетинга стоит 50 000 руб. в&nbsp;месяц. Конкретный состав работ и&nbsp;приоритеты обсуждаем с&nbsp;учетом состояния сайта, рекламы и&nbsp;задач бизнеса.</p></div></details>
+<details class="seo-disclosure" id="faq-2"><summary>Сколько стоит полное ведение проекта?</summary><div class="seo-disclosure-body"><p>Полное ведение стоит 50&nbsp;000&nbsp;р. в&nbsp;месяц. В&nbsp;эту сумму входят все работы, описанные на&nbsp;сайте. Я&nbsp;разрабатываю и&nbsp;настраиваю сервисы под&nbsp;ваш проект без доплат.</p></div></details>
 <details class="seo-disclosure" id="faq-3"><summary>Нужен ли новый сайт, если существующий не&nbsp;приносит заявки?</summary><div class="seo-disclosure-body"><p>Сначала проверяю текущий сайт, рекламу и&nbsp;путь посетителя до&nbsp;обращения. Иногда задачу можно решить доработкой страниц, предложений и&nbsp;аналитики.</p></div></details>
 <details class="seo-disclosure" id="faq-4"><summary>Что делать, если реклама расходует деньги без результата?</summary><div class="seo-disclosure-body"><p>Проверяю настройки кампаний, поисковые запросы, объявления, посадочные страницы и&nbsp;учет обращений. На&nbsp;основании данных определяю, какие изменения нужны в&nbsp;первую очередь.</p></div></details>
 <details class="seo-disclosure" id="faq-6"><summary>С&nbsp;чего начинается сотрудничество?</summary><div class="seo-disclosure-body"><p>С&nbsp;обсуждения задачи и&nbsp;текущей ситуации. Можно прислать ссылку на&nbsp;сайт и&nbsp;рассказать, что нужно улучшить. После изучения проекта предложу последовательность работ.</p></div></details>
@@ -1125,6 +1284,6 @@
   <script src="./assets/js/su-references-v1.js?v=20260926-references-2" defer></script>
   <script src="/assets/ux-preview/desk.js?v=7fc8b2e140eb" defer></script>
   <script src="/assets/seo-preview/preview.js?v=74f436e02945" defer></script>
-  <script src="/assets/automation/story.js?v=61cee3a8f69d" defer></script>
+  <script src="/assets/automation/story.js?v=ce4d8a51372b" defer></script>
 </body>
 </html>
