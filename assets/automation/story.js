@@ -3,6 +3,16 @@
   const workshop = document.querySelector('.atelier');
   if (!workshop) return;
 
+  // desk.js normally promotes the questions on phones. In this preview
+  // keep the service slips next to the portrait at every breakpoint.
+  const services = document.getElementById('services');
+  const questions = document.querySelector('.su-situations-v1');
+  const keepCollage = () => {
+    if (questions?.nextElementSibling === services) services.after(questions);
+  };
+  keepCollage();
+  matchMedia('(max-width: 767px)').addEventListener('change', keepCollage);
+
   // Without JS every story and its public links remain readable.
   const list = workshop.querySelector('.atelier-tabs');
   const tabs = [...list.querySelectorAll('button')];

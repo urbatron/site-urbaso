@@ -1,13 +1,13 @@
 .su-hero-v2__description strong { color: #003fc1; font-weight: 720; }
 
-/* Business automations, a paper folder between the portrait and service slips. */
+/* Business automations, a paper folder after the service slips and task selector. */
 .atelier {
   --blue: #0044ed;
   --grid: url("/assets/optimized/images/hero/grid-paper-sheet-416w-fe09f2864554.webp");
   --orange: url("/assets/images/hero/orange-paper-shape.webp");
   --cobalt: url("/assets/images/hero/blue-paper-shape.webp");
   --sticky: url("/assets/images/hero/sticky-note-yellow.webp");
-  padding: clamp(42px, 5vw, 78px) var(--su-page-inset) clamp(56px, 5vw, 82px);
+  padding: clamp(6px, 1.25vw, 18px) var(--su-page-inset) clamp(30px, 3.2vw, 52px);
   overflow: clip;
   color: #141412;
 }
@@ -15,19 +15,17 @@
 .atelier :focus-visible { outline: 3px solid #0048ff; outline-offset: 4px; }
 .atelier-wrap { max-width: 1280px; margin: auto; }
 .atelier button { background: none; border: 0; color: inherit; cursor: pointer; font-family: inherit; }
-.atelier-intro { display: grid; grid-template-columns: 52% 1fr; align-items: center; gap: 4%; }
 .atelier-intro h2 {
-  font-size: clamp(38px, 5.85vw, 81px); line-height: .99;
-  font-weight: 810; letter-spacing: -.063em;
+  position: relative; width: fit-content;
+  font-size: clamp(40px, 5vw, 72px); line-height: 1.04;
+  font-weight: 800; letter-spacing: -.052em;
 }
-.atelier-intro span { position: relative; }
-.atelier-intro span::after {
-  content: ""; position: absolute; left: -3%; bottom: -16%;
-  width: 108%; height: 23%; background: var(--scribble) center/100% 100% no-repeat;
+.atelier-intro h2::after {
+  content: ""; position: absolute; left: -1%; bottom: -22%;
+  width: 88%; height: 24%; background: var(--scribble) center/100% 100% no-repeat;
 }
-.atelier-intro p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.46; max-width: 510px; }
 .atelier-tabs {
-  margin: clamp(38px, 4vw, 64px) 0 0;
+  margin: clamp(32px, 3vw, 42px) 0 0;
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
 }
 .atelier-tabs button {
@@ -214,10 +212,9 @@
 }
 @media (max-width: 850px) {
   .atelier-wrap { max-width: 640px; }
-  .atelier-intro, .atelier-story { display: block; }
+  .atelier-story { display: block; }
   .atelier-intro h2 { font-size: clamp(32px, 10.1vw, 65px); }
-  .atelier-intro p { margin-top: 25px; max-width: none; }
-  .atelier-tabs { margin-top: 24px; gap: 7px; }
+  .atelier-tabs { margin-top: 30px; gap: 7px; }
   .atelier-tabs button { min-height: 46px; }
   .atelier-story { padding: 45px 5.5% 50px; margin-top: 20px; }
   .atelier-story::before { inset: -4px -3%; border-image-width: 75px 9%; }
@@ -234,7 +231,7 @@
   .atelier-tabs button { flex: 1 0 auto; padding: 9px 10px; font-size: 15px; }
   .atelier-next > a { width: 100%; text-align: center; }
   .atelier-art { width: 106%; margin-left: -3%; }
-  .atelier-intro p, .atelier-story { font-size: 16px; }
+  .atelier-story { font-size: 16px; }
   .atelier-note { font-size: 26px; }
   .call-chat { padding: 0 7px 8px; }
   .call-head { padding-inline: 10px; margin-inline: -8px; }
@@ -254,18 +251,20 @@
   .call-buttons { grid-template-columns: 1fr 1.15fr; }
 }
 
-/* The first service cards were lifted over the bottom of the portrait.
-   Give that overlap back to the portrait, away from the contact buttons. */
-@media (min-width: 768px) {
-  .atelier + #services { margin-top: 68px; }
+/* The work section previously overlapped the service collage. */
+.atelier + .su-work-v1 { margin-top: 0; }
+
+/* Follow the bottom edge of the scattered cards as the grid changes. */
+@media (max-width: 767px) {
+  #services + .su-situations-v1 { margin-top: -48px; }
 }
-@media (min-width: 900px) {
-  .atelier + #services { margin-top: 25px; }
+@media (min-width: 768px) and (max-width: 899px) {
+  #services + .su-situations-v1 { margin-top: -298px; }
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+  #services + .su-situations-v1 { margin-top: -16px; }
 }
 @media (min-width: 1280px) {
-  .atelier + #services { margin-top: 148px; }
-  .atelier { margin-top: clamp(-155px, calc(55vw - 860px), -24px); }
-}
-@media (max-width: 899px) and (min-width: 768px) {
-  .atelier { margin-top: -35px; }
+  #services + .su-situations-v1 { margin-top: -168px; }
+  .su-situations-v1 + .atelier { margin-top: -24px; }
 }
