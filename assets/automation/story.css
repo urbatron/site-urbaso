@@ -1,0 +1,271 @@
+.su-hero-v2__description strong { color: #003fc1; font-weight: 720; }
+
+/* Business automations, a paper folder between the portrait and service slips. */
+.atelier {
+  --blue: #0044ed;
+  --grid: url("/assets/optimized/images/hero/grid-paper-sheet-416w-fe09f2864554.webp");
+  --orange: url("/assets/images/hero/orange-paper-shape.webp");
+  --cobalt: url("/assets/images/hero/blue-paper-shape.webp");
+  --sticky: url("/assets/images/hero/sticky-note-yellow.webp");
+  padding: clamp(42px, 5vw, 78px) var(--su-page-inset) clamp(56px, 5vw, 82px);
+  overflow: clip;
+  color: #141412;
+}
+.atelier [hidden] { display: none !important; }
+.atelier :focus-visible { outline: 3px solid #0048ff; outline-offset: 4px; }
+.atelier-wrap { max-width: 1280px; margin: auto; }
+.atelier button { background: none; border: 0; color: inherit; cursor: pointer; font-family: inherit; }
+.atelier-intro { display: grid; grid-template-columns: 52% 1fr; align-items: center; gap: 4%; }
+.atelier-intro h2 {
+  font-size: clamp(38px, 5.85vw, 81px); line-height: .99;
+  font-weight: 810; letter-spacing: -.063em;
+}
+.atelier-intro span { position: relative; }
+.atelier-intro span::after {
+  content: ""; position: absolute; left: -3%; bottom: -16%;
+  width: 108%; height: 23%; background: var(--scribble) center/100% 100% no-repeat;
+}
+.atelier-intro p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.46; max-width: 510px; }
+.atelier-tabs {
+  margin: clamp(38px, 4vw, 64px) 0 0;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.atelier-tabs button {
+  position: relative; isolation: isolate;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 680; letter-spacing: -.03em;
+  min-height: 54px; padding: 10px clamp(18px, 2.2vw, 33px);
+}
+.atelier-tabs button::before {
+  content: ""; z-index: -1; position: absolute; inset: -2px -3px;
+  transform: rotate(-1.5deg); background: var(--strip) center/100% 100% no-repeat;
+  filter: drop-shadow(1px 3px 2px #331e011f);
+}
+.atelier-tabs button:nth-child(even)::before { transform: rotate(1.7deg) scaleX(-1); }
+.atelier-tabs button:hover { color: var(--blue); }
+.atelier-tabs button[aria-selected="true"] { color: white; }
+.atelier-tabs button[aria-selected="true"]::before {
+  background: #0043ea;
+  clip-path: polygon(1% 4%, 16% 2%, 18% 6%, 52% 1%, 84% 4%, 100% 0, 98% 20%, 100% 64%, 98% 95%, 88% 99%, 56% 96%, 48% 100%, 14% 96%, 0 99%, 2% 78%, 0 56%);
+}
+.atelier-story {
+  isolation: isolate; position: relative; margin: 22px 0 0;
+  padding: clamp(44px, 4.8vw, 70px) clamp(30px, 4.6vw, 68px) clamp(52px, 5vw, 74px);
+  display: grid; grid-template-columns: 48% minmax(0, 1fr);
+  column-gap: 5%; row-gap: 30px; align-items: center;
+  font-size: clamp(17px, 1.36vw, 20px); line-height: 1.48;
+}
+.atelier-story::before {
+  position: absolute; content: ""; z-index: -1; inset: -1% -2%;
+  border-image: var(--sheet) 30% 14% fill / 104px 12% stretch;
+  filter: drop-shadow(1px 6px 5px #42301b23);
+  transform: rotate(-.4deg);
+}
+.atelier-story::after {
+  content: ""; position: absolute; top: -32px; right: 3%; width: 146px; height: 85px;
+  background: var(--tape) center/contain no-repeat; transform: rotate(5deg); pointer-events: none;
+}
+.atelier-copy h3 {
+  font-size: clamp(31px, 3.2vw, 46px); letter-spacing: -.052em;
+  line-height: 1.04; font-weight: 780; margin: 8px 0 20px; text-wrap: balance;
+}
+.atelier-note {
+  display: inline-block; transform: rotate(-2.2deg);
+  font: 680 clamp(28px, 2.5vw, 36px)/1.12 Caveat, cursive; color: var(--blue);
+}
+.atelier-copy p + p { margin-top: .8em; }
+.atelier-foot {
+  grid-column: 1/-1; border-top: 1px dashed #524a3e66;
+  padding-top: 18px; font-size: clamp(16px, 1.29vw, 18px);
+}
+.atelier-foot b { display: block; margin-bottom: 4px; font-size: 1.12em; letter-spacing: -.025em; }
+.atelier-art { position: relative; isolation: isolate; }
+.atelier-art::before, .atelier-art::after {
+  content: ""; position: absolute; z-index: -1;
+  background: var(--grid) center/100% 100% no-repeat;
+  inset: -2% 7% 3% 15%; transform: rotate(9deg);
+}
+.atelier-art::after {
+  inset: 4% 18% 18% 0; transform: rotate(-10deg);
+  background-image: var(--cobalt);
+}
+
+/* Message and CRM record are separate objects. The controls stay level. */
+.call-art { padding: 14px 0 64px; }
+.call-chat {
+  margin: 0 auto; position: relative; width: min(81%, 388px);
+  background: #e6f4ff; border: 5px solid white; border-radius: 22px;
+  box-shadow: 0 4px 5px #0f24451c, 5px 16px 27px #352a1f2e;
+  font-size: 16px; line-height: 1.36; letter-spacing: -.012em; padding: 0 13px 15px;
+}
+.call-head, .call-paper { background: white; }
+.call-head {
+  display: flex; align-items: center; gap: 11px; margin: -1px -14px 12px;
+  border-radius: 15px 15px 0 0; padding: 9px 14px 11px; font-weight: 720;
+}
+.call-time, .call-head small { display: block; font-size: 14px; font-weight: 460; color: #53687c; }
+.call-paper { padding: 12px 14px; border-radius: 11px 11px 11px 2px; }
+.call-paper b { color: #115c9f; }
+.call-paper p { margin-top: 9px; }
+.call-buttons { display: grid; grid-template-columns: 2fr 3fr; gap: 5px; margin-top: 6px; }
+.call-buttons button {
+  min-height: 44px; padding: 5px 4px; background: #cbe4f8;
+  color: #134d77; font-size: 15px; font-weight: 660; line-height: 1.18; border-radius: 7px;
+}
+.call-buttons button:hover { background: #b6d6ee; }
+.call-buttons button[aria-pressed=true] { color: white; background: var(--blue); }
+.call-slip {
+  background: var(--strip) center/100% 100% no-repeat; width: 52%; position: absolute;
+  bottom: -7px; right: 0; padding: 13px 14px 15px; text-align: center;
+  filter: drop-shadow(1px 5px 4px #46351e30); transform: rotate(4deg);
+  font-size: 14px; line-height: 1.3;
+}
+.call-slip strong { display: block; color: var(--blue); font-size: clamp(16px, 1.26vw, 19px); }
+.call-hint {
+  position: absolute; bottom: 3px; left: 3%; color: var(--blue);
+  transform: rotate(-6deg); font: 650 clamp(20px, 2vw, 29px)/1.1 Caveat,cursive;
+}
+.call-hint::before {
+  content: ""; position: absolute; width: 48px; height: 55px; left: -20%; bottom: 100%;
+  transform: rotate(214deg); background: url("/assets/images/hero/arrow-curved.webp") center/contain no-repeat;
+}
+
+/* Pages from a client site and a set of runnable tools. */
+.post-list, .tools-list, .sales-sheet, .ads-log {
+  background: #fffefa; margin: 0 6%; padding: 26px 7%;
+  box-shadow: 1px 3px 4px #31231321, 4px 12px 19px #3a2a1626;
+}
+.post-list, .sales-sheet { transform: rotate(1.7deg); }
+.post-list > p, .sales-sheet > p {
+  font-size: clamp(20px, 1.7vw, 25px); font-weight: 780; letter-spacing: -.04em;
+  border-bottom: 2px solid currentColor; padding-bottom: 10px;
+}
+.post-list a, .tools-list a {
+  display: block; position: relative; color: var(--blue);
+  padding: 15px 26px 15px 0; font-size: clamp(16px, 1.34vw, 19px);
+  line-height: 1.3; font-weight: 610; text-underline-offset: 3px;
+}
+.post-list a + a, .tools-list a + a { border-top: 1px solid #d5d2c8; }
+.post-list a::after, .tools-list a::after {
+  content: ""; position: absolute; top: 50%; right: 3px;
+  width: 14px; height: 14px; margin-top: -7px; color: var(--blue);
+  border-top: 2px solid; border-right: 2px solid;
+  background: linear-gradient(135deg, transparent 43%, currentColor 44% 55%, transparent 56%);
+}
+.post-list a:hover, .tools-list a:hover b { color: #0c1932; }
+.post-list { padding-bottom: 36px; }
+.post-art, .sales-art, .ads-art { padding-block: 34px 60px; }
+.post-stamp, .ads-note, .sales-note {
+  position: absolute; bottom: -5px; right: 2%; padding: 14px 26px 18px;
+  background: var(--orange) center/100% 100% no-repeat;
+  transform: rotate(-5deg); text-align: center;
+  font: 680 clamp(24px, 2.1vw, 31px)/.94 Caveat, cursive;
+}
+.tools-art::after { background-image: var(--orange); inset: -2% 36% 15% 0; }
+.tools-list { transform: rotate(-1.5deg); padding-block: 10px 12px; }
+.tools-list a { font-size: 16px; font-weight: 450; color: #282520; text-decoration: none; }
+.tools-list b { display: block; color: var(--blue); font-size: 1.15em; margin-bottom: 2px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* An excerpt from the audit log and a future sales scenario. */
+.ads-log {
+  background: #19212a; color: white; padding-bottom: 43px; transform: rotate(-2.6deg);
+  font-size: clamp(16px, 1.15vw, 17px); line-height: 1.28;
+}
+.ads-log > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 24px; gap: 6px; }
+.ads-log > div b { font-size: 1.12em; }
+.ads-log > div span { font-size: 14px; color: #a7ccfa; }
+.ads-log strong { display: block; margin-top: 6px; color: #ffbc78; font-size: clamp(20px, 1.85vw, 26px); }
+.ads-log dl { margin: 20px 0 0; }
+.ads-log dl div { display: grid; grid-template-columns: 39% 1fr; gap: 3%; padding: 11px 0; border-top: 1px solid #5b6673; }
+.ads-log dt { color: #bacad9; }
+.ads-log dd { margin: 0; }
+.ads-note { background-image: var(--sticky); transform: rotate(6deg); padding: 20px 32px 26px; }
+.sales-art::after { background-image: var(--orange); }
+.sales-sheet { padding-bottom: 45px; }
+.sales-sheet ol { margin: 8px 0 0; padding: 0; font-size: clamp(16px, 1.32vw, 19px); }
+.sales-sheet li { list-style: none; display: flex; gap: 6%; line-height: 1.32; padding: 12px 0; }
+.sales-sheet time { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 650; }
+.sales-sheet li:last-child { font-weight: 700; }
+.sales-note { background-image: var(--sticky); right: 3%; padding: 24px 33px 28px; }
+#story-sales .atelier-note { color: #131211; background: var(--orange) center/100% 100% no-repeat; padding: 4px 20px 8px; }
+
+/* Existing MAX conversation and copy-to-clipboard pattern. */
+.atelier-next {
+  display: flex; justify-content: space-between; align-items: start;
+  gap: 20px; margin: 26px 4.5% 0;
+}
+.atelier-next h3 { font-size: clamp(24px, 2.2vw, 33px); font-weight: 760; line-height: 1.16; letter-spacing: -.042em; }
+.atelier-next .draft { max-width: 640px; margin-top: 4px; }
+.atelier-next .draft-copy { color: var(--blue); }
+.atelier-next > a {
+  display: block; flex-shrink: 0; text-decoration: none; color: white; background: var(--blue);
+  padding: 18px clamp(22px, 3.4vw, 50px); font-weight: 720; font-size: clamp(18px, 1.6vw, 22px);
+}
+.atelier-next > a:hover { background: #0035be; }
+
+@media (max-width: 1050px) {
+  .atelier-tabs { gap: 7px; }
+  .atelier-tabs button { font-size: 16px; padding-inline: 14px; }
+  .atelier-story { grid-template-columns: 46% minmax(0, 1fr); column-gap: 4%; padding-inline: 3.8vw; }
+  .call-chat { width: 95%; }
+  .call-hint::before { display: none; }
+  .post-list, .tools-list, .sales-sheet, .ads-log { margin-inline: 3%; padding-inline: 6%; }
+  .ads-log dl div { grid-template-columns: 40% 1fr; overflow-wrap: anywhere; }
+}
+@media (max-width: 850px) {
+  .atelier-wrap { max-width: 640px; }
+  .atelier-intro, .atelier-story { display: block; }
+  .atelier-intro h2 { font-size: clamp(32px, 10.1vw, 65px); }
+  .atelier-intro p { margin-top: 25px; max-width: none; }
+  .atelier-tabs { margin-top: 24px; gap: 7px; }
+  .atelier-tabs button { min-height: 46px; }
+  .atelier-story { padding: 45px 5.5% 50px; margin-top: 20px; }
+  .atelier-story::before { inset: -4px -3%; border-image-width: 75px 9%; }
+  .atelier-story::after { width: 95px; height: 55px; top: -19px; right: 7%; }
+  .atelier-art { margin: 28px auto; width: min(100%, 460px); }
+  .atelier-copy h3 { font-size: clamp(27px, 7.5vw, 38px); margin-bottom: 14px; }
+  .atelier-next { flex-direction: column; margin: 16px 3% 0; gap: 10px; }
+  .call-slip { right: -3%; padding: 15px 6px; width: 56%; }
+  .call-hint { left: 0; font-size: clamp(19px, 5.5vw, 25px); }
+  .call-chat { width: 97%; }
+}
+@media (max-width: 520px) {
+  .atelier { padding-inline: 16px; }
+  .atelier-tabs button { flex: 1 0 auto; padding: 9px 10px; font-size: 15px; }
+  .atelier-next > a { width: 100%; text-align: center; }
+  .atelier-art { width: 106%; margin-left: -3%; }
+  .atelier-intro p, .atelier-story { font-size: 16px; }
+  .atelier-note { font-size: 26px; }
+  .call-chat { padding: 0 7px 8px; }
+  .call-head { padding-inline: 10px; margin-inline: -8px; }
+  .call-buttons button { font-size: 14px; }
+  .call-slip { right: -1%; }
+  .call-slip strong { font-size: 15px; }
+  .call-hint { text-align: center; width: 42%; bottom: 8px; }
+  .ads-log dl div { display: block; }
+  .ads-log dt { font-size: 14px; margin-bottom: 3px; }
+  .sales-note { padding-inline: 20px; }
+  .post-list, .tools-list, .ads-log, .sales-sheet { margin-inline: 1%; }
+}
+@media (max-width: 374px) {
+  .atelier-tabs button { flex-basis: 45%; font-size: 14px; padding-inline: 6px; }
+  .call-art { padding-bottom: 84px; }
+  .call-head { font-size: 15px; }
+  .call-buttons { grid-template-columns: 1fr 1.15fr; }
+}
+
+/* The first service cards were lifted over the bottom of the portrait.
+   Give that overlap back to the portrait, away from the contact buttons. */
+@media (min-width: 768px) {
+  .atelier + #services { margin-top: 68px; }
+}
+@media (min-width: 900px) {
+  .atelier + #services { margin-top: 25px; }
+}
+@media (min-width: 1280px) {
+  .atelier + #services { margin-top: 148px; }
+  .atelier { margin-top: clamp(-155px, calc(55vw - 860px), -24px); }
+}
+@media (max-width: 899px) and (min-width: 768px) {
+  .atelier { margin-top: -35px; }
+}
