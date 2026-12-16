@@ -358,7 +358,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/automation/story.css?v=a293d8ebb40e">
+  <link rel="stylesheet" href="/assets/automation/story.css?v=da43ea3df167">
 </head>
 <body class="seo-preview">
   <main id="main-content">
@@ -534,129 +534,20 @@
         </header>
 
         <div class="atelier-tabs" aria-label="Примеры автоматизации" role="tablist" hidden>
-          <button type="button" id="case-docs" aria-controls="story-docs">CRM и&nbsp;документы</button>
-          <button type="button" id="case-sms" aria-controls="story-sms">SMS-напоминания</button>
-          <button type="button" id="case-call" aria-controls="story-call">Telegram</button>
-          <button type="button" id="case-post" aria-controls="story-post">Статьи на&nbsp;сайте</button>
           <button type="button" id="case-ads" aria-controls="story-ads">Яндекс Директ</button>
+          <button type="button" id="case-docs" aria-controls="story-docs">CRM и&nbsp;документы</button>
+          <button type="button" id="case-post" aria-controls="story-post">Статьи на&nbsp;сайте</button>
+          <button type="button" id="case-call" aria-controls="story-call">Telegram</button>
+          <button type="button" id="case-sms" aria-controls="story-sms">SMS-напоминания</button>
           <button type="button" id="case-tools" aria-controls="story-tools">Semora</button>
           <button type="button" id="case-sales" aria-controls="story-sales">Отдел продаж</button>
         </div>
 
-        <article class="atelier-story" id="story-docs">
-          <div class="atelier-copy">
-            <p class="atelier-note">CRM для&nbsp;документов</p>
-            <h3>Одна карточка на&nbsp;все документы клиента</h3>
-            <p>Я&nbsp;разработал для&nbsp;компании личный кабинет под&nbsp;её договоры и&nbsp;порядок работы. Сотрудник один раз вносит данные клиента, выбирает услугу, указывает сроки и&nbsp;стоимость. CRM заполняет договор по&nbsp;шаблону компании и&nbsp;сама пишет сумму прописью.</p>
-            <p>Даже неполную карточку можно сохранить. Позже сотрудник находит её по&nbsp;фамилии или&nbsp;номеру договора, исправляет или&nbsp;дополняет данные и&nbsp;скачивает готовые документы в&nbsp;Word.</p>
-          </div>
-          <div class="atelier-art docs-art">
-            <div class="docs-file">
-              <div class="docs-head"><b>Карточка клиента</b><span>Пример</span></div>
-              <dl>
-                <div><dt>Клиент</dt><dd>Анна К.</dd></div>
-                <div><dt>Договор</dt><dd>№ 104 от&nbsp;1 марта</dd></div>
-                <div><dt>Услуга</dt><dd>Обслуживание</dd></div>
-              </dl>
-              <div class="docs-switch" role="group" aria-label="Пример документа из одной карточки" hidden>
-                <button type="button" aria-pressed="true" aria-controls="contract-sample">Договор</button>
-                <button type="button" aria-pressed="false" aria-controls="annex-sample">Допсоглашение</button>
-              </div>
-            </div>
-            <div class="docs-print" aria-live="polite">
-              <div id="contract-sample">
-                <b>Договор № 104</b>
-                <p>С&nbsp;1 марта стоимость обслуживания составляет <strong>15&nbsp;000&nbsp;р.</strong> (пятнадцать тысяч рублей) в&nbsp;месяц.</p>
-              </div>
-              <div id="annex-sample">
-                <b>Допсоглашение к&nbsp;договору № 104</b>
-                <p>С&nbsp;1 июня стоимость обслуживания составляет <strong>17&nbsp;000&nbsp;р.</strong> (семнадцать тысяч рублей) в&nbsp;месяц.</p>
-              </div>
-            </div>
-          </div>
-          <p class="atelier-foot"><b>Если изменилась стоимость</b> Достаточно указать новый тариф и&nbsp;даты. CRM возьмёт реквизиты из&nbsp;карточки, подставит номер исходного договора и&nbsp;подготовит дополнительное соглашение. Оба документа останутся под&nbsp;рукой.</p>
-        </article>
-
-        <article class="atelier-story" id="story-sms">
-          <div class="atelier-copy">
-            <p class="atelier-note">SMS-напоминания</p>
-            <h3>Как&nbsp;напомнить о&nbsp;себе, если клиент взял паузу</h3>
-            <p>Человек позвонил, узнал условия и&nbsp;отложил решение. Менеджеру пришлось бы поставить напоминание и&nbsp;через месяц искать переписку. Для&nbsp;таких обращений я&nbsp;написал сервис, который сам планирует и&nbsp;отправляет SMS.</p>
-            <p>В&nbsp;этом проекте сообщения уходят через 30, 60 и&nbsp;90&nbsp;дней. Если клиент сначала позвонил, а&nbsp;потом оставил заявку с&nbsp;того же номера, график остаётся прежним. Вторую серию сообщений он&nbsp;не получит.</p>
-          </div>
-          <div class="atelier-art sms-art">
-            <div class="sms-plan">
-              <div class="sms-head"><b>График SMS</b><span>Пример</span></div>
-              <ol>
-                <li><b>1 марта</b><span>Звонок и&nbsp;заявка с&nbsp;сайта</span></li>
-                <li><b>31 марта</b><span>Первое напоминание</span></li>
-                <li><b>30 апреля</b><span>Второе сообщение</span></li>
-                <li><b>30 мая</b><span>Последнее сообщение</span></li>
-              </ol>
-            </div>
-            <div class="sms-bubble">
-              <b>SMS · 31 марта</b>
-              <p>Анна, добрый день! Вы&nbsp;спрашивали об&nbsp;условиях обслуживания. Если вопрос ещё актуален, можем уточнить свободные даты.</p>
-            </div>
-          </div>
-          <p class="atelier-foot"><b>Что&nbsp;контролирует менеджер</b> В&nbsp;очереди видны текст и&nbsp;дата следующей отправки. Отдельные номера можно исключить. Сервис следит за&nbsp;дневным и&nbsp;месячным лимитами и&nbsp;показывает причину, если отправка остановлена.</p>
-        </article>
-
-        <article class="atelier-story" id="story-call">
-          <div class="atelier-copy">
-            <p class="atelier-note">Уведомления в&nbsp;Telegram</p>
-            <h3>Оценить звонок, не&nbsp;выходя из&nbsp;Telegram</h3>
-            <p>Из&nbsp;отчёта по&nbsp;рекламе видно, сколько было звонков. Но&nbsp;кто из&nbsp;звонивших хотел сделать заказ? Я&nbsp;связал телефонию, заявки с&nbsp;сайта и&nbsp;CRM с&nbsp;Telegram, чтобы руководитель мог оценивать обращения прямо в&nbsp;чате.</p>
-            <p>Бот по&nbsp;очереди присылает карточки без оценки. В&nbsp;каждой есть текст заявки или&nbsp;ссылка на&nbsp;запись звонка, если она доступна. Одним нажатием руководитель отмечает, насколько клиент готов к&nbsp;заказу.</p>
-          </div>
-          <div class="atelier-art call-art">
-            <div class="call-chat">
-              <div class="call-head">
-                <svg aria-hidden="true" viewBox="0 0 42 42" width="40" height="40"><circle cx="21" cy="21" r="21" fill="#249bde"/><path fill="#fff" d="M8 20 32 10q2-.7 1.5 2l-4 19q-.3 2-2.5.8l-9-6.3q-1-.9.4-2.3l9-8-12.5 8.1-7-2q-1.6-.6.1-1.3"/></svg>
-                <span>Новые обращения<small>Telegram · пример</small></span>
-              </div>
-              <div class="call-paper">
-                <b>Входящий звонок</b>
-                <div class="call-time">Сегодня в&nbsp;11:24 &nbsp; / &nbsp; 2 мин 18 с</div>
-                <p>Есть ли&nbsp;свободная комната? Мы бы хотели приехать завтра и&nbsp;всё посмотреть.</p>
-              </div>
-              <div class="call-buttons" role="group" aria-label="Выберите статус звонка в примере" hidden>
-                <button type="button" aria-pressed="false">Горячий</button>
-                <button type="button" aria-pressed="false">Тёплый</button>
-                <button type="button" aria-pressed="false">Спам</button>
-                <button type="button" aria-pressed="false">Прервал разговор</button>
-              </div>
-            </div>
-            <div class="call-slip"><span>Карточка в&nbsp;CRM</span><strong role="status">Без оценки</strong></div>
-            <p class="call-hint" hidden>Выберите статус</p>
-          </div>
-          <p class="atelier-foot"><b>Что&nbsp;остаётся в&nbsp;CRM</b> Оценка сразу сохраняется за&nbsp;номером клиента. Повторный звонок её не&nbsp;сбрасывает, а&nbsp;если руководитель изменит решение, в&nbsp;истории будет видно, когда и&nbsp;как поменялась оценка.</p>
-        </article>
-
-        <article class="atelier-story" id="story-post">
-          <div class="atelier-copy">
-            <p class="atelier-note">Автопубликация статей</p>
-            <h3>Три компании, три разных блога</h3>
-            <p>Покупатель труб хочет проверить толщину стенки. Педагогу важно понять, почему свистит микрофон. Заказчику металлоизделий интересно, почему после сварки раму может повести. С&nbsp;таких вопросов начинается подбор тем.</p>
-            <p>Для&nbsp;каждого сайта я&nbsp;задаю тематику, оформление и&nbsp;график. Мой сервис учитывает предыдущие публикации, готовит текст, обложку, иллюстрации и&nbsp;описание для&nbsp;поиска. Сам размещает статью в&nbsp;нужном разделе и&nbsp;присылает мне ссылку.</p>
-          </div>
-          <div class="atelier-art post-art">
-            <div class="post-list">
-              <p>Блоги моих клиентов</p>
-              <a href="https://trub-bu.ru/blog-novyij/" target="_blank" rel="noopener noreferrer"><b>Трубы б/у</b><small>Выбор труб и&nbsp;примеры применения</small></a>
-              <a href="https://npfuniton.ru/blog/" target="_blank" rel="noopener noreferrer"><b>УНИТОН</b><small>Слухоречевое оборудование и&nbsp;занятия</small></a>
-              <a href="https://stalitet.ru/blog/" target="_blank" rel="noopener noreferrer"><b>Сталитет</b><small>Сварка и&nbsp;обработка металла</small></a>
-            </div>
-            <p class="post-stamp">Откройте любой блог</p>
-          </div>
-          <p class="atelier-foot"><b>Что&nbsp;получает бизнес</b> Покупатели находят ответы ещё до&nbsp;звонка. Каждая статья может привести на&nbsp;сайт посетителей из&nbsp;Яндекса и&nbsp;Google, а&nbsp;поисковые сервисы с&nbsp;ИИ могут сослаться на&nbsp;подробный разбор.</p>
-        </article>
-
         <article class="atelier-story" id="story-ads">
           <div class="atelier-copy">
             <p class="atelier-note">Мой сервис Semora Direct</p>
-            <h3>Что&nbsp;Иришка успела сделать за&nbsp;ночь</h3>
-            <p>Иришка, мой ИИ-помощник, каждую ночь сверяет статистику Яндекс Директа с&nbsp;данными Метрики. Проверяет, по&nbsp;каким запросам пришли люди, где они оставили заявку и&nbsp;за какие переходы мы заплатили зря.</p>
+            <h3>Что&nbsp;ИИ сделал за&nbsp;ночь</h3>
+            <p>Каждую ночь моя система с&nbsp;искусственным интеллектом сверяет статистику Яндекс Директа с&nbsp;данными Метрики. Проверяет, по&nbsp;каким запросам пришли люди, где они оставили заявку и&nbsp;за какие переходы мы заплатили зря.</p>
             <p>Я&nbsp;задаю для&nbsp;каждого проекта отдельную инструкцию: какие правки разрешены, в&nbsp;каких пределах и&nbsp;когда нужно остановиться. Утром вижу отчёт с&nbsp;цифрами, журнал выполненных изменений и&nbsp;вопросы, по&nbsp;которым решение принимаю сам.</p>
           </div>
           <div class="atelier-art ads-art">
@@ -676,7 +567,7 @@
             <summary><span class="night-open">Развернуть ночной отчёт</span><span class="night-close">Свернуть ночной отчёт</span></summary>
             <div class="night-body">
               <header>
-                <p>Иришка / Semora Direct</p>
+                <p>Ночной отчёт / Semora Direct</p>
                 <h4>Яндекс Директ. Ремонт вариаторов</h4>
                 <p>Демонстрационный отчёт. Данные и&nbsp;изменения приведены для&nbsp;примера.</p>
               </header>
@@ -769,6 +660,138 @@
             </div>
             <button type="button" class="night-fold" hidden>Свернуть отчёт</button>
           </details>
+        </article>
+
+        <article class="atelier-story" id="story-docs">
+          <div class="atelier-copy">
+            <p class="atelier-note">CRM для&nbsp;документов</p>
+            <h3>Одна анкета на&nbsp;все документы клиента</h3>
+            <p>Я&nbsp;разработал для&nbsp;компании личный кабинет, где сотрудник один раз заполняет анкету клиента. Затем выбирает нужный документ. CRM берёт данные из&nbsp;анкеты, подставляет их в&nbsp;шаблон компании и&nbsp;записывает сумму цифрами и&nbsp;прописью.</p>
+            <p>Анкету можно сохранить, даже если под&nbsp;рукой нет всех данных. Позже сотрудник находит её по&nbsp;фамилии или&nbsp;номеру договора, дополняет и&nbsp;скачивает готовые документы в&nbsp;Word.</p>
+          </div>
+          <div class="atelier-art docs-art">
+            <div class="docs-file">
+              <div class="docs-head"><b>Договоры</b><span>Демо CRM</span></div>
+              <label class="docs-search" hidden>
+                <input type="search" aria-label="Поиск по имени или номеру договора" placeholder="Имя или номер договора" maxlength="36" autocomplete="off" spellcheck="false">
+              </label>
+              <ul class="docs-list">
+                <li><button type="button" data-rate="3000" data-visits="4" data-service="Обслуживание кофемашин" disabled><span><b>Анна К.</b><small>№&nbsp;104 от&nbsp;1 марта</small></span><span>Открыть анкету</span></button></li>
+                <li><button type="button" data-rate="2000" data-visits="2" data-service="Обслуживание кулеров" disabled><span><b>Павел В.</b><small>№&nbsp;103 от&nbsp;18 февраля</small></span><span>Открыть анкету</span></button></li>
+                <li><button type="button" data-rate="4000" data-visits="3" data-service="Обслуживание принтеров" disabled><span><b>Ольга С.</b><small>№&nbsp;102 от&nbsp;9 февраля</small></span><span>Открыть анкету</span></button></li>
+              </ul>
+              <div class="docs-empty" role="status" hidden>Такой анкеты нет. <button type="button">Показать все</button></div>
+            </div>
+            <p class="docs-tip" hidden>Откройте любую анкету</p>
+          </div>
+          <p class="atelier-foot"><b>Что&nbsp;происходит, если клиент меняет тариф</b> Например, с&nbsp;1 июня клиенту нужны шесть выездов в&nbsp;месяц вместо четырёх. Сотрудник меняет график в&nbsp;анкете. CRM пересчитывает стоимость и&nbsp;готовит допсоглашение. Исходный договор остаётся без изменений.</p>
+          <dialog class="crm-demo" aria-labelledby="crm-title">
+            <div class="crm-top">
+              <h4 id="crm-title">Анкета и&nbsp;документы</h4>
+              <button type="button" class="crm-close" autofocus>Закрыть <span aria-hidden="true">×</span></button>
+            </div>
+            <div class="crm-layout">
+              <div class="crm-card">
+                <p class="crm-kicker">Демо CRM · Все данные вымышлены</p>
+                <label>Карточка клиента<select class="crm-client"></select></label>
+                <dl>
+                  <div><dt>Услуга</dt><dd class="crm-service"></dd></div>
+                  <div><dt>Договор</dt><dd class="crm-ref"></dd></div>
+                  <div><dt>Тариф</dt><dd class="crm-initial"></dd></div>
+                </dl>
+                <div class="crm-change">
+                  <label>Выезды с&nbsp;1 июня<select class="crm-rate"></select></label>
+                  <p>Измените число выездов. CRM пересчитает сумму и&nbsp;заполнит допсоглашение.</p>
+                </div>
+              </div>
+              <div class="crm-output">
+                <div class="crm-switch" role="group" aria-label="Просмотр документа">
+                  <button type="button" aria-controls="crm-paper" aria-pressed="true">Договор</button>
+                  <button type="button" aria-controls="crm-paper" aria-pressed="false">Допсоглашение</button>
+                </div>
+                <div id="crm-paper" aria-live="polite" aria-atomic="true"></div>
+                <div class="crm-actions">
+                  <p>Цветом выделены данные из&nbsp;анкеты</p>
+                  <button type="button" class="crm-word">Скачать в&nbsp;Word</button>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <article class="atelier-story" id="story-post">
+          <div class="atelier-copy">
+            <p class="atelier-note">Автопубликация статей</p>
+            <h3>Три компании, три разных блога</h3>
+            <p>Покупатель труб хочет проверить толщину стенки. Педагогу важно понять, почему свистит микрофон. Заказчику металлоизделий интересно, почему после сварки раму может повести. С&nbsp;таких вопросов начинается подбор тем.</p>
+            <p>Для&nbsp;каждого сайта я&nbsp;задаю тематику, оформление и&nbsp;график. Мой сервис учитывает предыдущие публикации, готовит текст, обложку, иллюстрации и&nbsp;описание для&nbsp;поиска. Сам размещает статью в&nbsp;нужном разделе и&nbsp;присылает мне ссылку.</p>
+          </div>
+          <div class="atelier-art post-art">
+            <div class="post-list">
+              <p>Блоги моих клиентов</p>
+              <a href="https://trub-bu.ru/blog-novyij/" target="_blank" rel="noopener noreferrer"><b>Трубы б/у</b><small>Выбор труб и&nbsp;примеры применения</small></a>
+              <a href="https://npfuniton.ru/blog/" target="_blank" rel="noopener noreferrer"><b>УНИТОН</b><small>Слухоречевое оборудование и&nbsp;занятия</small></a>
+              <a href="https://stalitet.ru/blog/" target="_blank" rel="noopener noreferrer"><b>Сталитет</b><small>Сварка и&nbsp;обработка металла</small></a>
+            </div>
+            <p class="post-stamp">Откройте любой блог</p>
+          </div>
+          <p class="atelier-foot"><b>Что&nbsp;получает бизнес</b> Покупатели находят ответы ещё до&nbsp;звонка. Каждая статья может привести на&nbsp;сайт посетителей из&nbsp;Яндекса и&nbsp;Google, а&nbsp;поисковые сервисы с&nbsp;ИИ могут сослаться на&nbsp;подробный разбор.</p>
+        </article>
+
+        <article class="atelier-story" id="story-call">
+          <div class="atelier-copy">
+            <p class="atelier-note">Уведомления в&nbsp;Telegram</p>
+            <h3>Оценить звонок, не&nbsp;выходя из&nbsp;Telegram</h3>
+            <p>Из&nbsp;отчёта по&nbsp;рекламе видно, сколько было звонков. Но&nbsp;кто из&nbsp;звонивших хотел сделать заказ? Я&nbsp;связал телефонию, заявки с&nbsp;сайта и&nbsp;CRM с&nbsp;Telegram, чтобы руководитель мог оценивать обращения прямо в&nbsp;чате.</p>
+            <p>Бот по&nbsp;очереди присылает карточки без оценки. В&nbsp;каждой есть текст заявки или&nbsp;ссылка на&nbsp;запись звонка, если она доступна. Одним нажатием руководитель отмечает, насколько клиент готов к&nbsp;заказу.</p>
+          </div>
+          <div class="atelier-art call-art">
+            <div class="call-chat">
+              <div class="call-head">
+                <svg aria-hidden="true" viewBox="0 0 42 42" width="40" height="40"><circle cx="21" cy="21" r="21" fill="#249bde"/><path fill="#fff" d="M8 20 32 10q2-.7 1.5 2l-4 19q-.3 2-2.5.8l-9-6.3q-1-.9.4-2.3l9-8-12.5 8.1-7-2q-1.6-.6.1-1.3"/></svg>
+                <span>Новые обращения<small>Telegram · пример</small></span>
+              </div>
+              <div class="call-paper">
+                <b>Входящий звонок</b>
+                <div class="call-time">Сегодня в&nbsp;11:24 &nbsp; / &nbsp; 2 мин 18 с</div>
+                <p>Есть ли&nbsp;свободная комната? Мы бы хотели приехать завтра и&nbsp;всё посмотреть.</p>
+              </div>
+              <div class="call-buttons" role="group" aria-label="Выберите статус звонка в примере" hidden>
+                <button type="button" aria-pressed="false">Горячий</button>
+                <button type="button" aria-pressed="false">Тёплый</button>
+                <button type="button" aria-pressed="false">Спам</button>
+                <button type="button" aria-pressed="false">Прервал разговор</button>
+              </div>
+            </div>
+            <div class="call-slip"><span>Карточка в&nbsp;CRM</span><strong role="status">Без оценки</strong></div>
+            <p class="call-hint" hidden>Выберите статус</p>
+          </div>
+          <p class="atelier-foot"><b>Что&nbsp;остаётся в&nbsp;CRM</b> Оценка сразу сохраняется за&nbsp;номером клиента. Повторный звонок её не&nbsp;сбрасывает, а&nbsp;если руководитель изменит решение, в&nbsp;истории будет видно, когда и&nbsp;как поменялась оценка.</p>
+        </article>
+
+        <article class="atelier-story" id="story-sms">
+          <div class="atelier-copy">
+            <p class="atelier-note">SMS-напоминания</p>
+            <h3>Как&nbsp;напомнить о&nbsp;себе, если клиент взял паузу</h3>
+            <p>Человек позвонил, узнал условия и&nbsp;отложил решение. Менеджеру пришлось бы поставить напоминание и&nbsp;через месяц искать переписку. Для&nbsp;таких обращений я&nbsp;написал сервис, который сам планирует и&nbsp;отправляет SMS.</p>
+            <p>В&nbsp;этом проекте сообщения уходят через 30, 60 и&nbsp;90&nbsp;дней. Если клиент сначала позвонил, а&nbsp;потом оставил заявку с&nbsp;того же номера, график остаётся прежним. Вторую серию сообщений он&nbsp;не получит.</p>
+          </div>
+          <div class="atelier-art sms-art">
+            <div class="sms-plan">
+              <div class="sms-head"><b>График SMS</b><span>Пример</span></div>
+              <ol>
+                <li><b>1 марта</b><span>Звонок и&nbsp;заявка с&nbsp;сайта</span></li>
+                <li><b>31 марта</b><span>Первое напоминание</span></li>
+                <li><b>30 апреля</b><span>Второе сообщение</span></li>
+                <li><b>30 мая</b><span>Последнее сообщение</span></li>
+              </ol>
+            </div>
+            <div class="sms-bubble">
+              <b>SMS · 31 марта</b>
+              <p>Анна, добрый день! Вы&nbsp;спрашивали об&nbsp;условиях обслуживания. Если вопрос ещё актуален, можем уточнить свободные даты.</p>
+            </div>
+          </div>
+          <p class="atelier-foot"><b>Что&nbsp;контролирует менеджер</b> В&nbsp;очереди видны текст и&nbsp;дата следующей отправки. Отдельные номера можно исключить. Сервис следит за&nbsp;дневным и&nbsp;месячным лимитами и&nbsp;показывает причину, если отправка остановлена.</p>
         </article>
 
         <article class="atelier-story" id="story-tools">
@@ -1284,6 +1307,6 @@
   <script src="./assets/js/su-references-v1.js?v=20260926-references-2" defer></script>
   <script src="/assets/ux-preview/desk.js?v=7fc8b2e140eb" defer></script>
   <script src="/assets/seo-preview/preview.js?v=74f436e02945" defer></script>
-  <script src="/assets/automation/story.js?v=ce4d8a51372b" defer></script>
+  <script src="/assets/automation/story.js?v=394b1a7f80b1" defer></script>
 </body>
 </html>
