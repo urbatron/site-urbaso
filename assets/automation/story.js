@@ -3,7 +3,7 @@
   const workshop = document.querySelector('.atelier');
   if (!workshop) return;
 
-  // desk.js normally promotes the questions on phones. In this preview
+  // desk.js normally promotes the questions on phones. On the homepage
   // keep the service slips next to the portrait at every breakpoint.
   const services = document.getElementById('services');
   const questions = document.querySelector('.su-situations-v1');
@@ -268,30 +268,5 @@
       status.textContent = choice.textContent;
       hint.textContent = 'Статус изменён';
     });
-  }
-})();
-
-// Preview-only: reuse the existing public business card, keeping its number
-// out of the draft. The links download the card if the number is unavailable.
-(async () => {
-  const links = document.querySelectorAll('[data-preview-phone]');
-  if (!links.length) return;
-  try {
-    const response = await fetch(links[0].href, { mode: 'same-origin', redirect: 'error' });
-    if (!response.ok) return;
-    const match = (await response.text()).match(/^TEL;TYPE=CELL:(\+7)(\d{3})(\d{3})(\d{2})(\d{2})\s*$/im);
-    if (!match) return;
-    const [, prefix, area, start, middle, end] = match;
-    const label = prefix + ' (' + area + ') ' + start + '-' + middle + '-' + end;
-    for (const link of links) {
-      link.removeAttribute('download');
-      link.href = 'tel:' + prefix + area + start + middle + end;
-      link.textContent = label;
-    }
-    for (const strip of document.querySelectorAll('.su-contacts-v1__strips span')) {
-      strip.textContent = label;
-    }
-  } catch {
-    // The existing download still works without this enhancement.
   }
 })();
