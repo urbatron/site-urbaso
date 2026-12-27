@@ -3,8 +3,8 @@
   const motion = window.UrbaMotion;
   if (!motion) return;
   const drift = 'cubic-bezier(.45,0,.2,1)';
-  const snap = 'cubic-bezier(.12,.75,.22,1)';
-  const drop = 'cubic-bezier(.56,.03,.87,.61)';
+  const snap = 'cubic-bezier(.2,.52,.33,1)';
+  const drop = 'cubic-bezier(.43,.02,.78,.62)';
 
   function prop(parent, className, markup = '') {
     const node = document.createElement('span');
@@ -29,6 +29,8 @@
     id: 'direct', label: 'Ночная смена', tab: 'story-ads', target: report, duration: 4800,
     setup() {
       const log = report.querySelector('.ads-log');
+      const memo = report.querySelector('.ads-note');
+      const sign = prop(report, 'ads-note um-margin', 'За&nbsp;запчастями?<br>Вам в&nbsp;соседнюю вкладку');
       const light = prop(log, 'um-light');
       const lamp = prop(log, 'um-lamp', `
         <svg viewBox="0 0 70 103" fill="none">
@@ -79,17 +81,25 @@
           [710,'translateY(0) rotate(1.5deg)'], [3710,'translateY(0) rotate(1.5deg)'],
           [4050,'translateY(-10%) rotate(5deg)',0]
         ]);
+        // The blue end turns under the text, not across the second query.
         move(scope, audit.querySelector('.um-pen'), [
           [750,'translate(4px,45px) rotate(-35deg)',0],
           [1040,'translate(21px,71px) rotate(-28deg)'],
           [1510,'translate(268px,67px) rotate(-28deg)'],
           [1950,'translate(18px,104px) rotate(-36deg)'],
-          [2160,'translate(18px,104px) rotate(-36deg)'],
-          [2370,'translate(67px,23px) rotate(40deg)'],
-          [2610,'translate(113px,56px) rotate(145deg)'],
-          [3140,'translate(465px,55px) rotate(145deg)'],
-          [3320,'translate(408px,59px) rotate(145deg)'],
-          [3550,'translate(464px,47px) rotate(145deg)',0]
+          [2140,'translate(18px,104px) rotate(-36deg)',1,'cubic-bezier(.44,0,.7,.52)'],
+          [2360,'translate(48px,145px) rotate(-119deg)',1,'cubic-bezier(.32,.54,.55,1)'],
+          [2610,'translate(131px,139px) rotate(-170deg)'],
+          [3140,'translate(483px,138px) rotate(-170deg)'],
+          [3320,'translate(426px,142px) rotate(-170deg)'],
+          [3550,'translate(476px,148px) rotate(-170deg)',0]
+        ]);
+        scope.animate(memo, {opacity:[1,0,0,1],offset:[0,.09,.91,1]}, {delay:1420,duration:2900});
+        move(scope, sign, [
+          [1630,'translate(4%,9%) rotate(9deg)',0],
+          [1930,'translate(0,0) rotate(5deg)'],
+          [3900,'translate(0,0) rotate(5deg)'],
+          [4110,'translate(1%,6%) rotate(7deg)',0]
         ]);
         for (const [selector,delay,duration] of [['.um-red',1040,470],['.um-blue',2610,530]]) {
           const path = audit.querySelector(selector);
@@ -117,7 +127,7 @@
         <i class="um-copy">Договор_финал.docx</i>
         <i class="um-copy">Договор_точно_финал.docx</i>
         <i class="um-copy">Ну_теперь_точно_финал.docx</i>
-        <i class="um-edit">Ещё одна правка…</i>
+        <i class="um-edit">А&nbsp;вернём первый вариант?</i>
         <i class="um-signed">Договор № 104<small>4 выезда</small></i>
         <i class="um-signed">Допсоглашение № 1<small>6 выездов</small></i>`);
       return scope => {
@@ -138,9 +148,9 @@
           ]);
         });
         move(scope, files.querySelector('.um-edit'), [
-          [1940,'translateY(-35%) scale(1.4) rotate(17deg)',0],
-          [2150,'translateY(0) scale(1) rotate(5deg)'],
-          [2540,'rotate(5deg)'], [2880,'translate(18%,-50%) rotate(22deg)',0]
+          [1770,'translateY(-20%) scale(1.1) rotate(9deg)',0],
+          [2030,'translateY(0) scale(1) rotate(3deg)'],
+          [2640,'rotate(3deg)'], [2880,'translate(9%,-28%) rotate(10deg)',0]
         ]);
         files.querySelectorAll('.um-signed').forEach((el,i) => {
           const start = 2790 + 100*i;
@@ -161,6 +171,7 @@
     setup() {
       const sheet = sales.querySelector('.sales-sheet');
       const note = sales.querySelector('.sales-note');
+      const hold = prop(sales, 'sales-note um-margin', 'Я&nbsp;его держу.<br>А&nbsp;вы звоните!');
       const clip = prop(sheet, 'um-clip', `
         <svg viewBox="0 0 56 90" fill="none" stroke-linecap="round">
           <g transform="rotate(18 28 45)">
@@ -189,9 +200,14 @@
         scope.animate(clip.querySelector('.um-catch'), {opacity:[0,1,1,0]}, {delay: 1220, duration: 420});
         move(scope, note, [
           [0,'rotate(-5deg)'], [370,'translate(5%,12%) rotate(5deg)',0],
-          [1950,'translate(3%,8%) rotate(6deg) scale(1.2)',0],
-          [2240,'translateY(0) rotate(-6deg) scale(.98)',1,snap],
-          [2480,'rotate(-5deg)']
+          [3060,'translate(3%,8%) rotate(0deg)',0],
+          [3460,'translateY(0) rotate(-5deg)']
+        ]);
+        move(scope, hold, [
+          [1400,'translate(0,9%) rotate(1deg)',0],
+          [1740,'translate(0,0) rotate(-5deg)'],
+          [2830,'translate(0,0) rotate(-5deg)'],
+          [3100,'translate(3%,7%) rotate(-1deg)',0]
         ]);
       };
     }
@@ -201,6 +217,11 @@
   if (icon) motion.add({
     id: 'coffee', label: 'Кофе с отчётом', target: icon, duration: 4600,
     setup() {
+      const item = icon.parentElement;
+      const title = item.querySelector('.su-work-v1__script--reports');
+      const detail = item.querySelector('.su-work-v1__small--reports');
+      const recipe = prop(item, 'um-recipe',
+        '<b>Состав маркетолога</b><span>75% кофе</span><span>25% ещё кофе</span>');
       const scene = prop(icon.parentElement, 'um-coffee', `
         <svg viewBox="0 0 160 144" fill="none">
           <defs>
@@ -264,13 +285,30 @@
         </svg>`);
       return scope => {
         // Follow the unchanged image box, including the small grid cell on phones.
-        const align = () => Object.assign(scene.style, {
-          left: icon.offsetLeft + 'px', top: icon.offsetTop + 'px',
-          width: icon.offsetWidth + 'px'
-        });
+        const align = () => {
+          Object.assign(scene.style, {
+            left: icon.offsetLeft + 'px', top: icon.offsetTop + 'px',
+            width: icon.offsetWidth + 'px'
+          });
+          const stacked = getComputedStyle(item).display === 'grid';
+          Object.assign(recipe.style, {
+            left: (stacked ? title.offsetLeft : 0) + 'px',
+            top: title.offsetTop + 'px',
+            right: stacked ? '8px' : '0',
+            height: (detail.offsetTop + detail.offsetHeight - title.offsetTop) + 'px'
+          });
+        };
         align();
         window.addEventListener('resize', align);
         scope.cleanup(() => window.removeEventListener('resize', align));
+        for (const original of [title, detail]) {
+          scope.animate(original, {opacity:[1,0,0,1],offset:[0,.06,.93,1]}, {duration:4520});
+        }
+        scope.animate(recipe, {opacity:[0,1,1,0],offset:[0,.06,.94,1]}, {delay:230,duration:3990});
+        for (const [i, line] of recipe.querySelectorAll('span').entries()) {
+          scope.animate(line,{opacity:[0,1],transform:['translateY(12%)','translateY(0)']},
+            {delay:i ? 3080 : 2100,duration:290,easing:drift});
+        }
 
         scope.animate(scene, {opacity: [0,1,1,0],offset: [0,.03,.94,1]}, {duration: 4460});
         scope.animate(icon, {opacity: [1,0,0,1],offset: [0,.06,.94,1]}, {duration: 4460});

@@ -1,4 +1,4 @@
-/* The three workshop scenes sit on the existing paper. None is a hit target. */
+/* Set dressing sits on the existing paper. None is a hit target. */
 .um-prop {
   position: absolute;
   pointer-events: none;
@@ -16,7 +16,7 @@
 .um-lamp {
   width: 15%;
   top: -12%;
-  right: -6%;
+  right: -8%;
   transform-origin: 50% 0;
   filter: drop-shadow(2px 3px 2px #140b003d);
 }
@@ -30,6 +30,13 @@
 .um-audit svg { overflow: visible; font: 635 20px/1 Inter, sans-serif; letter-spacing: -.55px; }
 .um-audit .um-pen { filter: drop-shadow(1px 3px 2px #16120d50); }
 .um-audit .um-hand { font: 685 25px/1 Caveat,cursive; letter-spacing: 0; fill: #003eb9; }
+.atelier-art .um-margin {
+  max-width: 99%;
+  font-size: clamp(20px, 1.94vw, 29px);
+  color: #141412;
+  padding: 18px 26px 26px;
+}
+.ads-art .um-margin { color: #152245; }
 
 /* Confine the stack to the title strip above the search and Open buttons. */
 .docs-art .docs-head { position: relative; }
@@ -76,13 +83,13 @@
 .um-files .um-copy:nth-child(3) { top: 16%; }
 .um-files .um-copy:nth-child(4) { top: 24%; }
 .um-files .um-edit {
-  top: -29%;
+  top: -39%;
   right: 0;
   width: auto;
   padding: 0 6% 3%;
   color: #181512;
   background: var(--sticky) center/100% 100% no-repeat;
-  font: 700 min(7.5cqw,28px)/1 Caveat,cursive;
+  font: 700 min(7cqw,27px)/1 Caveat,cursive;
   letter-spacing: 0;
   box-shadow: none;
   filter: drop-shadow(1px 2px 3px #31231332);
@@ -121,9 +128,29 @@
 }
 .um-coffee .um-stain { mix-blend-mode: multiply; }
 .um-coffee .um-cup { filter: drop-shadow(2px 5px 3px #38210c45); }
+.um-recipe {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  container-type: inline-size;
+  text-align: inherit;
+}
+.um-recipe b {
+  font: 675 min(10cqw, 39px)/1 Caveat, cursive;
+  margin-bottom: .14em;
+}
+.um-recipe span {
+  font: 550 clamp(14px, 6cqw, 22px)/1.24 Inter, sans-serif;
+}
+.um-recipe span:last-child { color: #0548cf; }
+@media (max-width: 767px) {
+  .um-recipe b { font-size: min(11.6cqw, 25px); }
+  .um-recipe span { font-size: clamp(14px, 7cqw, 16px); line-height: 1.1; }
+}
 @media (max-width: 520px) {
-  .um-lamp { top: -10%; right: -4%; }
+  .um-lamp { top: -10%; }
   .um-audit { width: 101%; left: -.5%; }
+  .atelier-art .um-margin { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .um-prop { display: none; }

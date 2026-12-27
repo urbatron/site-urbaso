@@ -2,9 +2,11 @@
 window.URBA_MOTION = {
   enabled: true,         // все сцены
   automatic: true,       // один раз при просмотре блока
+  waitMs: 1350,          // задержка после последнего движения страницы
+  speed: 0.5,            // 0.5 = вдвое медленнее; 1 = исходный темп
   mobile: true,          // на экранах уже 768 px
   scenes: {
-    portrait: true,      // фотография
+    logo: true,          // «Логотип чуть побольше»
     tape: true,          // скотч и рука
     ruler: true,         // Дизайн
     graph: true,         // Аналитика

@@ -2,7 +2,7 @@
 (() => {
   const motion = window.UrbaMotion;
   if (!motion || !window.URBA_MOTION?.enabled) return;
-  const order = ['portrait','tape','ruler','graph','eggs','direct','crm','clip','coffee','price'];
+  const order = ['logo','tape','ruler','graph','eggs','direct','crm','clip','coffee','price'];
   const bar = document.createElement('aside');
   bar.className = 'um-review';
   bar.setAttribute('aria-label', 'Просмотр сцен');
@@ -45,10 +45,8 @@
       trigger.focus({preventScroll:true});
       motion.choose(true);
       if (item.tab) document.querySelector('.atelier-tabs [aria-controls="' + item.tab + '"]').click();
-      const align = id === 'portrait' && item.target.offsetHeight > innerHeight * .85;
       if (id === 'price') document.querySelector('.markup-switch [data-layout="after"]').click();
-      item.target.scrollIntoView({block:align ? 'start' : 'center', behavior:'instant', inline:'nearest'});
-      if (align) window.scrollBy({top:-90,behavior:'instant'});
+      item.target.scrollIntoView({block:'center', behavior:'instant', inline:'nearest'});
       focusTimer = setTimeout(() => {
         motion.choose(false);
         if (paused) { paused = false; motion.pause(false); render(); }

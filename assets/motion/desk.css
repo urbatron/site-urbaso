@@ -21,10 +21,13 @@
   stroke-linejoin: round;
 }
 .um-ink text {
+  transform-box: fill-box;
   font: 645 27px/1 Caveat, cursive;
   stroke: none;
   fill: currentColor;
 }
+.um-ink .um-clicks { font-size: 19px; }
+.um-ink .um-aside { font-size: 20px; text-anchor: middle; }
 .um-ink .um-warm { color: #db5e17; }
 .um-ink .um-sketched { color: #30291f; }
 .um-wood { filter: drop-shadow(0 4px 3px #522d0a38); }

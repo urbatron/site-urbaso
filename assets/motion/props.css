@@ -1,12 +1,38 @@
-/* Moving layers never intercept the original buttons. */
-#su-hero-v2 .um-cutout, .um-arm, .um-lens { display:none; pointer-events:none; }
-#su-hero-v2 .um-cutout.is-moving { display:block; }
-.um-cutout span { position:absolute; inset:0; background: 0 0/100% 100% no-repeat; }
-.um-cutout span:first-child { clip-path:polygon(0 0,38% 0,38% 17%,50% 20%,57% 19%,66% 16%,66% 0,100% 0,100% 100%,0 100%); }
-.um-cutout span:last-child {
-  transform-origin:54% 21%;
-  clip-path:polygon(34% 0,70% 0,70% 17%,66% 19%,60% 24%,52% 25%,42% 20%,34% 19%);
+/* Keep the portrait unmodified. Match the size and tilt of the paper beneath. */
+.su-hero-v2__artboard .wire.um-logo {
+  pointer-events:none; height:auto; aspect-ratio:288/393; z-index:6;
 }
+.um-logo > span {
+  position:absolute; opacity:0;
+  filter:drop-shadow(1px 5px 5px #3721002e);
+}
+.um-brand {
+  top:5%; left:4%; width:90%; height:86%; transform-origin:14% 6%;
+  background:#064adb; color:white; padding:6%;
+  clip-path:polygon(0 1%, 65% 0, 100% 1%, 99% 42%,100% 99%,70% 98.5%,34% 100%,0 99%);
+}
+.um-brand b { display:block; font:880 91px/.87 Inter,sans-serif; letter-spacing:-.088em; text-align:left; }
+.um-brief,.um-response {
+  left:4%; bottom:100%; min-width:168px; padding:15px 11px 16px;
+  background:url('/assets/images/hero/torn-paper-sheet.webp') center / 100% 100% no-repeat;
+  color:#14120f; font:690 27px/.91 Caveat,cursive; text-align:center;
+}
+.um-brief::after, .um-response::after {
+  content:""; position:absolute; width:70px; height:15px; top:-3px; left:25%; transform:rotate(-8deg);
+  background:url('/assets/images/hero/tape-long.webp') center / contain no-repeat;
+}
+.um-response { color:#074fd5; bottom:103%; }
+@media (max-width:899px) {
+  .um-brief,.um-response { left:11%; min-width:112px; font-size:19px; padding:10px 9px; }
+  .um-brand { left:7%; }
+  .um-brand b { font-size:59px; }
+}
+@media (max-width:370px) {
+  .um-brief, .um-response { left:10%; min-width:0; width:97px; font-size:17px; padding:11px 5px; }
+  .um-brand { padding:2% 2%; }
+  .um-brand b { font-size:42px; }
+}
+.um-arm, .um-lens { display:none; pointer-events:none; }
 .um-arm {
   position:absolute; left:0; right:0; z-index:90; overflow:clip;
 }
