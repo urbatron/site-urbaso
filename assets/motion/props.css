@@ -22,15 +22,34 @@
   background:url('/assets/images/hero/tape-long.webp') center / contain no-repeat;
 }
 .um-response { color:#074fd5; bottom:103%; }
+.um-logo .um-sketch {
+  left:7%; top:5%; width:39%; z-index:-1;
+  filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(1px 5px 4px #46190530);
+}
+.um-sketch svg { width:100%; display:block; }
+.um-sketch i {
+  position:absolute; left:10%; top:24%; width:80%; height:9%; border-radius:12px; background:#064adb;
+}
+.um-sketch i + i { top:45%; }
+.um-sketch i + i + i { top:66%; }
+.um-revisions {
+  pointer-events:none; display:grid; place-items:center; position:absolute; z-index:5; inset:3% 1%;
+  background:url('/assets/images/hero/torn-paper-sheet.webp') center / 100% 100% no-repeat;
+  filter:drop-shadow(1px 5px 4px #46190538); font:700 26px/1 Caveat,cursive; text-align:center;
+  color:#1e1b14; opacity:0;
+}
+.um-revisions:last-child { background-image:url('/assets/images/hero/sticky-note-yellow.webp'); color:#064adb; }
 @media (max-width:899px) {
   .um-brief,.um-response { left:11%; min-width:112px; font-size:19px; padding:10px 9px; }
   .um-brand { left:7%; }
   .um-brand b { font-size:59px; }
+  .um-logo .um-sketch { left:10%; width:31%; }
 }
 @media (max-width:370px) {
   .um-brief, .um-response { left:10%; min-width:0; width:97px; font-size:17px; padding:11px 5px; }
   .um-brand { padding:2% 2%; }
   .um-brand b { font-size:42px; }
+  .um-logo .um-sketch { left:7%; width:24%; }
 }
 .um-arm, .um-lens { display:none; pointer-events:none; }
 .um-arm {
@@ -41,6 +60,18 @@
   filter:drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white) drop-shadow(0 7px 6px #32180b44);
 }
 .markup-fee { position:relative; z-index:1; }
+.um-quip {
+  position:absolute; inset:6%; display:grid; place-items:center;
+  pointer-events:none; opacity:0;
+}
+.um-mercury, .um-seeker, .um-treasure {
+  position:absolute; z-index:4; pointer-events:none; opacity:0;
+  filter:drop-shadow(.35cqw .65cqw .5cqw #311e0740);
+}
+.um-mercury { left:15%; width:12%; top:31%; }
+.um-seeker { left:0; top:0; width:8%; }
+.um-treasure { left:0; top:0; width:100%; }
+.um-treasure svg,.um-mercury svg,.um-seeker svg { width:100%; display:block; }
 .um-lens {
   position:absolute; display:block; left:0; top:0; width:20cqw; aspect-ratio:1; z-index:4;
   opacity:0; filter: drop-shadow(.6cqw .85cqw .55cqw #311e0740);

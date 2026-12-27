@@ -24,9 +24,76 @@
     })), { delay: start, duration, fill: 'both' });
   }
 
+  // Only mount the selected sketch. The original paper stays in the layout.
+  function sketch(scope, parent, cls, art) {
+    const el = prop(parent, cls, art);
+    scope.cleanup(() => el.remove());
+    return el;
+  }
+  function dissolve(scope, originals, overlay, duration = 4150) {
+    const offset = [0,.08,.91,1];
+    for (const original of originals) scope.animate(original, {opacity:[1,0,0,1],offset}, {duration});
+    scope.animate(overlay, {opacity:[0,1,1,0],offset}, {duration});
+  }
+  function answer(scope, original, copy) {
+    const sign = sketch(scope, original.parentElement, original.className + ' um-margin', copy);
+    const angle = original.classList.contains('ads-note') ? 5 : -5;
+    scope.animate(original, {opacity:[1,0,0,1],offset:[0,.12,.89,1]}, {delay:1420,duration:2680});
+    move(scope, sign, [
+      [1680,'translateY(12%) rotate(9deg)',0],
+      [2060,'rotate('+angle+'deg)'], [3690,'rotate('+angle+'deg)'],
+      [3990,'translateY(5%) rotate(3deg)',0]
+    ]);
+  }
+
+  function adBreak(scope, log, memo) {
+    const royal = scope.variant === 1;
+    const slip = sketch(scope, log,'um-audit', `
+      <svg viewBox="0 0 420 150" fill="#171611">
+        ${royal ? `
+          <text x="35" y="58" class="um-hand">Цена за клик</text>
+          <text x="35" y="100" font-size="32">Дороговато…</text>
+          <g stroke="#191815" stroke-linejoin="round" stroke-width="3">
+            <path d="M296 62l15 72 17-28 33-1z" fill="#074ad7" />
+            <g class="um-crown" fill="#ffb901">
+              <path d="M267 36l25 9 10-26 13 24 24-18-6 34-56 8Z"/>
+              <path d="M278 60l55-8-1 8-53 8Z" fill="#ffde58"/>
+              <circle cx="266" cy="33" r="4"/><circle cx="302" cy="17" r="4"/><circle cx="340" cy="24" r="4"/>
+              <path d="M300 46l5-8 7 6-5 8Z" fill="#f95329" stroke-width="1"/>
+            </g>
+          </g>` : `
+          <text x="29" y="42" class="um-hand">Поиск для автосервиса</text>
+          <text x="29" y="80" font-size="26">купить ремень</text>
+          <text x="217" y="80" font-size="26" fill="#bd3814" class="um-tail">для брюк</text>
+          <g class="um-belt">
+            <path d="M20 111q163-12 361-4l22 10-22 11Q240 121 20 132Z" fill="#613620"/>
+            <path d="M22 114q150-12 360-4m-360 18q150-12 360-4" fill="none" stroke="#fdd4a4" stroke-dasharray="4 3"/>
+            <path d="M48 105h39v29H48z M75 119h16" fill="none" stroke="#eba941" stroke-width="6" stroke-linejoin="round"/>
+            ${[278,301,324,347,370].map(x => '<circle cx="'+x+'" cy="117" r="3" fill="#fbf8eb"/>').join('')}
+          </g>`}
+      </svg>`);
+    const totals = log.querySelector('dl');
+    slip.style.top = totals.offsetTop + (totals.offsetHeight - slip.offsetHeight) / 2 + 'px';
+    dissolve(scope,[totals],slip);
+    if (royal) {
+      move(scope, slip.querySelector('.um-crown'),[
+        [500,'translate(-12px,-38px) rotate(-8deg)',0,drop],
+        [1190,'translateY(3px) rotate(0deg)',1,snap],[1390,'translateY(-3px)'],[1620,'translateY(0)']
+      ]);
+    } else {
+      scope.animate(slip.querySelector('.um-tail'),{clipPath:['inset(0 100% 0 0)','inset(0)']},
+        {delay:630,duration:720,easing:drift});
+      move(scope,slip.querySelector('.um-belt'),[
+        [1250,'translateX(-22%)',0],[1930,'translateX(1%)'],[2280,'translateX(0)']
+      ]);
+    }
+    answer(scope,memo,royal ? 'Ваше Кличество,<br>а где заявки?' : 'Вам не в сервис.<br>Вам в примерочную!');
+  }
+
   const report = document.querySelector('#story-ads .ads-art');
   if (report) motion.add({
-    id: 'direct', label: 'Ночная смена', tab: 'story-ads', target: report, duration: 4800,
+    id: 'direct', label: 'Ночная смена', tab: 'story-ads', target: report, duration: [4800,4300,4300],
+    variants: ['Ночная смена','Ваше Кличество','Ремень для брюк'],
     setup() {
       const log = report.querySelector('.ads-log');
       const memo = report.querySelector('.ads-note');
@@ -65,6 +132,7 @@
         </svg>`);
 
       return scope => {
+        if (scope.variant) return adBreak(scope, log, memo);
         const totals = log.querySelector('dl');
         audit.style.top = totals.offsetTop + (totals.offsetHeight - audit.offsetHeight) / 2 + 'px';
         scope.animate(totals, {opacity: [1,0,0,1],offset: [0,.08,.92,1]}, {delay: 280,duration: 3880});
@@ -117,9 +185,63 @@
     }
   });
 
+  function filing(scope, header) {
+    const keys = scope.variant === 1;
+    const sheet = sketch(scope,header,'um-files um-office',`
+      <svg viewBox="0 0 400 74" fill="#162019">
+        ${keys ? `
+          <text x="200" y="46" text-anchor="middle" class="um-verdict">Ушли в отпуск</text>
+          ${['Ctrl','C','V'].map((key,i) => `<g transform="translate(${96+i*73} 8)">
+            <g class="um-key">
+              <rect x="0" y="4" width="62" height="46" rx="8" fill="#1b2025"/>
+              <rect width="62" height="45" rx="8" fill="#363d49"/>
+              <path d="M5 8Q5 4 9 4H54" stroke="#66717a" stroke-width="1.5" fill="none"/>
+              <text x="31" y="31" text-anchor="middle" font-size="24" fill="#fff">${key}</text>
+            </g>
+          </g>`).join('')}` : `
+          <text x="18" y="48" font-size="25">Место для печати</text>
+          <g class="um-print" fill="#0048d7" transform="translate(319 37) rotate(-13)">
+            <circle r="35" stroke="currentColor" color="#0048d7" stroke-width="3" fill="none"/>
+            <path d="M-16 12q-2-9 12-17q5-4 9 0q13 9 11 17c-2 10-10 4-16 4s-13 6-16-4Z"/>
+            <ellipse cx="-18" cy="-6" rx="4" ry="6"/><ellipse cx="-7" cy="-15" rx="5" ry="7"/>
+            <ellipse cx="7" cy="-15" rx="5" ry="7"/><ellipse cx="18" cy="-6" rx="4" ry="6"/>
+          </g>
+          <g class="um-paw" stroke="#784521" stroke-width="2.6" stroke-linecap="round">
+            <path fill="#f3a043" d="M395-19l-66 26c-51-8-64 61-20 62 22 3 35-5 41-15l51-36Z"/>
+            <path d="M313 11c-38 14-30 65 6 57 23-5 31-23 23-34" fill="#fff4dd" stroke="none"/>
+            <path d="M289 53q-2-12 8-15m7 29q-8-10 1-19m15 19q-6-4-3-13" fill="none"/>
+            <path d="M341 2l12 15-1-20m9-3 10 13-1-17" fill="#ae5d22" stroke="none"/>
+          </g>`}
+      </svg>
+      <i class="um-edit">${keys ? 'Анкета заполняется один раз' : 'Котдел контроля одобрил'}</i>`);
+    dissolve(scope, Array.from(header.children).filter(el => !el.classList.contains('um-prop')), sheet);
+    if (keys) {
+      sheet.querySelectorAll('.um-key').forEach((el,i) => {
+        const start = 510 + (2-i)*215;
+        move(scope,el,[
+          [start,'translate(0,0)'], [start+230,'translate(6px,-7px) rotate(4deg)'],
+          [start+760,'translate(100px,0) rotate(0)',0]
+        ]);
+      });
+      move(scope,sheet.querySelector('.um-verdict'),[
+        [1540,'translateY(12px)',0], [1950,'translateY(0)']
+      ]);
+    } else {
+      move(scope,sheet.querySelector('.um-paw'),[
+        [500,'translate(40px,-24px)',0,drop],[1160,'translate(-4px,1px)'],
+        [1430,'translate(-4px,1px)'],[2030,'translate(38px,-17px)',0]
+      ]);
+      scope.animate(sheet.querySelector('.um-print'),{opacity:[0,.9]},{delay:1160,duration:160});
+    }
+    move(scope,sheet.querySelector('.um-edit'),[
+      [1950,'translateY(10%) rotate(-7deg)',0], [2410,'rotate(2deg)']
+    ]);
+  }
+
   const docs = document.querySelector('#story-docs .docs-art');
   if (docs) motion.add({
-    id: 'crm', label: 'Точно финал', tab: 'story-docs', target: docs, duration: 4650,
+    id: 'crm', label: 'Точно финал', tab: 'story-docs', target: docs, duration: [4650,4300,4300],
+    variants: ['Точно финал','Отпуск клавиш','Место для печати'],
     setup() {
       const header = docs.querySelector('.docs-head');
       const files = prop(header, 'um-files', `
@@ -131,6 +253,7 @@
         <i class="um-signed">Договор № 104<small>4 выезда</small></i>
         <i class="um-signed">Допсоглашение № 1<small>6 выездов</small></i>`);
       return scope => {
+        if (scope.variant) return filing(scope,header);
         scope.animate(files,{opacity:[0,1,1,0],offset:[0,.035,.92,1]},{duration:4430});
         for (const element of header.children) {
           if (element === files) continue;
@@ -165,9 +288,58 @@
     }
   });
 
+  function callback(scope,sheet,note) {
+    const lunch = scope.variant === 1;
+    const list = sheet.querySelector('ol');
+    const card = sketch(scope,sheet,'um-call',`
+      <svg viewBox="0 0 400 170" fill="#141412">
+        ${lunch ? `
+          <text x="21" y="46">Перезвоню</text>
+          <text x="21" y="79">до обеда</text>
+          <text x="21" y="132" class="um-late">Уже 16:00</text>
+          <g transform="translate(308 82)" stroke="#151617" stroke-width="4" fill="none">
+            <circle r="69" fill="#fff2cf"/>
+            ${Array.from({length:12},(_,i)=>'<path d="M0 -63v8" transform="rotate('+30*i+')"/>').join('')}
+            <path class="um-hour" d="M0 0V-33" stroke-width="7" stroke-linecap="round"/>
+            <path class="um-minute" d="M0 0V-48" stroke="#154ab9" stroke-linecap="round"/>
+            <circle r="4" fill="#ff8031"/>
+          </g>` : `
+          <text x="22" y="60">Горячий клиент</text>
+          <text x="22" y="117" class="um-late">Через 6 часов…</text>
+          <g stroke="#18283d" stroke-width="4">
+            <path d="M300 112V30a15 15 0 0 1 30 0v82a26 26 0 1 1-30 0Z" fill="#fff"/>
+            <path d="M338 33h18m-18 17h10m-10 17h18m-18 17h10"/>
+            <path class="um-temperature" d="M315 129V30" stroke-width="17" stroke-linecap="round"/>
+            <circle class="um-ice" cx="315" cy="133" r="18" stroke="none"/>
+          </g>
+          <g stroke="#075fe5" stroke-width="3.7" fill="none" stroke-linejoin="round" class="um-flake">
+            ${[0,60,120].map(i=>'<path transform="translate(247 84) rotate('+i+')" d="M0-29v58m-9-53 9 8 9-8M-9 24l9-8 9 8"/>').join('')}
+          </g>`}
+      </svg>`);
+    card.style.top = list.offsetTop + list.offsetHeight/2 + 'px';
+    dissolve(scope,[list],card);
+    if (lunch) {
+      for (const [part,from,to] of [['hour',30,120],['minute',0,1080]]) {
+        scope.animate(card.querySelector('.um-'+part),{transform:['rotate('+from+'deg)','rotate('+to+'deg)']},
+          {delay:350,duration:1510,easing:'ease-in-out'});
+      }
+    } else {
+      const paint = ['#ea511e','#075fe5'];
+      scope.animate(card.querySelector('.um-temperature'),{stroke:paint,strokeDasharray:['99 100','9 100']},
+        {delay:430,duration:1330,easing:drift});
+      scope.animate(card.querySelector('.um-ice'),{fill:paint},{delay:430,duration:1330,easing:drift});
+      move(scope,card.querySelector('.um-flake'),[
+        [1430,'scale(.4) rotate(-35deg)',0], [2040,'scale(1) rotate(0)']
+      ]);
+    }
+    scope.animate(card.querySelector('.um-late'),{opacity:[0,1]},{delay:1310,duration:410});
+    answer(scope,note,lunch ? 'А обед в каком<br>часовом поясе?' : 'Звоним или уже<br>размораживаем?');
+  }
+
   const sales = document.querySelector('#story-sales .sales-art');
   if (sales) motion.add({
-    id: 'clip', label: 'Не упустить клиента', tab: 'story-sales', target: sales, duration: 3600,
+    id: 'clip', label: 'Не упустить клиента', tab: 'story-sales', target: sales, duration: [3600,4300,4300],
+    variants: ['Не упустить клиента','До обеда','Горячий клиент'],
     setup() {
       const sheet = sales.querySelector('.sales-sheet');
       const note = sales.querySelector('.sales-note');
@@ -182,6 +354,7 @@
           <path class="um-catch" stroke="#F36C11" stroke-width="3.5" d="M14 13 10 6M7 25l-5-3M8 35l-5 2"/>
         </svg>`);
       return scope => {
+        if (scope.variant) return callback(scope,sheet,note);
         const base = 'translate(0,0) rotate(1.7deg)';
         move(scope, sheet, [
           [0,base,1,drop],
@@ -213,16 +386,69 @@
     }
   });
 
+  function digest(scope,recipe,scene) {
+    const cookie = scope.variant === 2;
+    recipe.innerHTML = cookie ?
+      '<b>Сайт спрашивает</b><span>Принять все cookie?</span><span>Поздно. Уже съел</span>' :
+      '<b>Отчёт на 40 страниц</b><span>А в двух словах?</span><span>Заявки есть</span>';
+    scene.innerHTML = `<svg viewBox="0 0 160 144">
+      ${cookie ? `
+        <mask id="um-nibbles" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="144">
+          <rect fill="white" width="160" height="144"/>
+          <g fill="black">
+            <path d="M75-5Q66 27 89 26Q74 55 109 52Q96 78 151 71V-5Z"/>
+            <path d="M153 24Q68 29 82 59Q57 69 84 89Q68 119 144 129Z"/>
+            <path d="M135 139Q128 98 62 100Q76 73 49 67Q59 50 42 39Q43 10 1 4L-6 146Z"/>
+          </g>
+        </mask>
+        <g mask="url(#um-nibbles)">
+          <circle cx="80" cy="74" r="63" fill="#a35b22"/>
+          <circle cx="80" cy="71" r="62" fill="#f3bd71" stroke="#e09b50" stroke-width="5"/>
+          ${[[41,50],[81,26],[86,88],[102,61],[60,105],[89,113],[61,64],[118,89],[55,38],[108,40],[35,80]].map(([x,y],i) =>
+            '<path transform="translate('+x+' '+y+') rotate('+i*43+')" d="M-6 0Q-7-10 5-6L7 3Q4 9-5 5Z" fill="#532f1a" stroke="#d69448" stroke-width="2"/>').join('')}
+        </g>
+        <g class="um-crumbs" fill="#c38443">
+          <circle cx="108" cy="84" r="6"/><circle cx="94" cy="92" r="4"/>
+          <circle cx="118" cy="96" r="3"/><circle cx="77" cy="62" r="5"/>
+        </g>` : `
+        ${Array.from({length:6}, (_, i) => `<g class="um-sheet">
+          <path d="M31 12h98v120H31Z" fill="#fffdf7" stroke="#402e1e" stroke-width="2.6"/>
+          <path d="M48 30h32m-32 10h65m-65 74h65" stroke="#1b1917" stroke-width="4"/>
+          <path d="M56 100V85m24 15V70m24 30V56" stroke="${i===5?'#0849d6':'#f28832'}" stroke-width="16"/>
+        </g>`).join('')}`}
+    </svg>`;
+    const [question,reply] = recipe.querySelectorAll('span');
+    for (const [el,delay] of [[question,660],[reply,2490]]) {
+      scope.animate(el,{opacity:[0,1],transform:['translateY(12%)','translateY(0)']},{delay,duration:350,easing:drift});
+    }
+    if (cookie) {
+      scene.querySelectorAll('mask path').forEach((el,i) =>
+        scope.animate(el,{opacity:[0,1]},{delay:1260+i*430,duration:130}));
+      const crumbs = scene.querySelector('.um-crumbs');
+      move(scope,crumbs,[[1280,'translateY(-21px)',0],[2150,'translateY(4px)'],[2610,'translateY(9px)']]);
+      move(scope,scene.querySelector('g[mask]'),[[2080,'translateY(0)'],[2440,'translateY(-15px)',0]]);
+    } else {
+      scene.querySelectorAll('.um-sheet').forEach((el,i) => {
+        const start = 80+i*155, angle = (i-2.5)*9;
+        move(scope,el,[
+          [start,'translateY(-23px) rotate(0)',0,drop],
+          [start+330,'rotate('+angle+'deg)'],[1610,'rotate('+angle+'deg)'],[2320,'rotate(0)',i===5?1:0]
+        ]);
+      });
+    }
+  }
+
   const icon = document.querySelector('.su-work-v1__reports-icon');
   if (icon) motion.add({
-    id: 'coffee', label: 'Кофе с отчётом', target: icon, duration: 4600,
+    id: 'coffee', label: 'Кофе с отчётом', target: icon, duration: [4600,4300,4300],
+    variants: ['Кофе с отчётом','В двух словах','Принять cookie'],
     setup() {
       const item = icon.parentElement;
       const title = item.querySelector('.su-work-v1__script--reports');
       const detail = item.querySelector('.su-work-v1__small--reports');
-      const recipe = prop(item, 'um-recipe',
+      const baseRecipe = prop(item, 'um-recipe',
         '<b>Состав маркетолога</b><span>75% кофе</span><span>25% ещё кофе</span>');
-      const scene = prop(icon.parentElement, 'um-coffee', `
+      const baseScene = prop(icon.parentElement, 'um-coffee', `
         <svg viewBox="0 0 160 144" fill="none">
           <defs>
             <linearGradient id="um-glaze" x2=".7" y2="1">
@@ -284,6 +510,8 @@
           </g>
         </svg>`);
       return scope => {
+        const recipe = scope.variant ? sketch(scope,item,'um-recipe') : baseRecipe;
+        const scene = scope.variant ? sketch(scope,item,'um-coffee') : baseScene;
         // Follow the unchanged image box, including the small grid cell on phones.
         const align = () => {
           Object.assign(scene.style, {
@@ -301,6 +529,12 @@
         align();
         window.addEventListener('resize', align);
         scope.cleanup(() => window.removeEventListener('resize', align));
+        if (scope.variant) {
+          digest(scope, recipe, scene);
+          dissolve(scope,[title,detail],recipe);
+          dissolve(scope,[icon],scene);
+          return;
+        }
         for (const original of [title, detail]) {
           scope.animate(original, {opacity:[1,0,0,1],offset:[0,.06,.93,1]}, {duration:4520});
         }

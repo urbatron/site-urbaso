@@ -27,6 +27,7 @@
   fill: currentColor;
 }
 .um-ink .um-clicks { font-size: 19px; }
+.um-ink .um-caption { font-size: 22px; }
 .um-ink .um-aside { font-size: 20px; text-anchor: middle; }
 .um-ink .um-warm { color: #db5e17; }
 .um-ink .um-sketched { color: #30291f; }

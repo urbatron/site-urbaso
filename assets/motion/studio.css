@@ -114,6 +114,18 @@
   letter-spacing: 0;
 }
 
+.docs-head .um-office {
+  display: grid;
+  place-items: center;
+  top: -11px;
+}
+.um-office svg { position: absolute; inset: 0; height: 100%; overflow: visible; font: 645 24px/1 Inter,sans-serif; }
+.um-office .um-verdict { font: 690 38px/1 Caveat,cursive; fill: #0c44bb; }
+.um-office .um-edit { top: -76%; font-size: min(6.6cqw,26px); }
+.um-call { width: 97%; left: 1.5%; transform: translateY(-50%); }
+.um-call svg { font: 670 27px/1.1 Inter,sans-serif; letter-spacing: -.5px; }
+.um-call .um-late { font: 700 31px/1 Caveat,cursive; fill: #1045bf; }
+.um-flake { transform-origin: 247px 84px; }
 .um-clip {
   top: -32px;
   right: 3%;
@@ -121,6 +133,7 @@
   filter: drop-shadow(1px 2px 1px #12143452);
 }
 .um-coffee svg { overflow: visible; }
+.um-coffee .um-sheet { transform-origin: 80px 92px; }
 .um-coffee .um-cup,
 .um-coffee .um-crema,
 .um-coffee .um-pie {

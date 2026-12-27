@@ -3,11 +3,15 @@
   const config = window.URBA_MOTION;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 767px)');
-  const items = new Map(), seen = new Set();
+  const items = new Map(), next = new WeakMap(), rounds = new Map();
   const supported = 'animate' in Element.prototype && 'IntersectionObserver' in window;
   const quietMs = Math.max(450, Number(config?.waitMs) || 1350);
+  const gap = Math.max(1000, Number(config?.pauseMs) || 3200);
   const stretch = 1 / Math.max(.15, Number(config?.speed) || .5);
   let active, timer, requested, touching = false, paused = false, choosing = false;
+  let lastGroup, resumeAt = 0;
+  const groupOf = id => ['logo','tape'].includes(id) ? 'hero'
+    : ['eggs','ruler','graph'].includes(id) ? 'services' : id;
   const enabled = () => supported && config?.enabled && !reduced.matches && (!narrow.matches || config.mobile);
   const allowed = () => enabled() && !document.hidden && !paused && !choosing && !touching && !document.querySelector('dialog[open]');
   const build = item => item.run ||= item.setup();
@@ -22,15 +26,17 @@
     for (const fn of undo.reverse()) fn();
   }
 
-  function play(id, node, replay = false) {
+  function play(id, node, replay = false, pick, advance) {
     const item = items.get(id), target = node || item?.target;
     if (!allowed() || !item || !target.getClientRects().length || (item.ready && !item.ready())) return;
     if (active && !replay) return;
     stop();
     requested = null;
-    if (node && node !== item.target) observer.observe(node);
+    const variant = pick ?? next.get(target) ?? 0;
+    const duration = Array.isArray(item.duration) ? item.duration[variant] : item.duration;
     const track = active = { item, target, effects: [], jobs: [], undo: [] };
     const scope = {
+      variant,
       animate(el, frames, options) {
         const {duration, delay = 0, ...rest} = options;
         const fx = el.animate(frames, {
@@ -45,14 +51,19 @@
       cleanup(fn) { track.undo.push(fn); }
     };
     // Mark only a complete viewing. Scrolling past a scene must not use it up.
-    const clock = scope.animate(target, [], {duration:item.duration});
+    const clock = scope.animate(target, [], {duration});
     clock.onfinish = () => {
       if (active !== track) return;
-      if (score(target) >= 0) seen.add(id);
+      if (score(target) >= 0) {
+        next.set(target, (variant + 1) % item.variants.length);
+        lastGroup = groupOf(id);
+        resumeAt = performance.now() + gap;
+        if (advance) advance();
+      }
       stop();
       schedule();
     };
-    build(item)(scope, node);
+    build(item)(scope, target);
   }
 
   // Sample geometry only at rest. In a row of cards prefer the one closest
@@ -70,19 +81,47 @@
 
   function startAtRest() {
     if (!allowed() || active) return;
-    if (requested) {
-      const {id, node} = requested;
-      requested = null;
-      if (score(node) >= 0) return play(id, node);
-    }
-    if (!config.automatic) return;
-    let best, highest = -1;
+    const visible = [];
     for (const item of items.values()) {
-      if (seen.has(item.id) || (item.ready && !item.ready())) continue;
-      const weight = score(item.target);
-      if (weight > highest) { highest = weight; best = item; }
+      if (item.ready && !item.ready()) continue;
+      for (const node of item.targets) {
+        const weight = score(node);
+        if (weight >= 0) visible.push({item,node,weight,group:groupOf(item.id)});
+      }
     }
-    if (best) play(best.id);
+    const wanted = requested && visible.find(v => v.node === requested.node && v.item.id === requested.id);
+    if (!wanted && !config.automatic) return;
+    const best = wanted || visible.reduce((a,b) => !a || a.weight < b.weight ? b : a, null);
+    if (!best) return;
+    const group = best.group;
+    const remaining = resumeAt - performance.now();
+    if (group === lastGroup && remaining > 0) {
+      timer = setTimeout(startAtRest, Math.ceil(remaining));
+      return;
+    }
+    if (wanted) return play(wanted.item.id, wanted.node);
+
+    // Share a single turn between nearby props. On the first screen this
+    // alternates paper and tape for a full round of three + two sketches.
+    const peers = visible.filter(v => v.group === group);
+    if (group === 'services') {
+      const focused = peers.find(v => v.node.matches(':focus-within') ||
+        (matchMedia('(hover:hover)').matches && v.node.matches(':hover')));
+      if (focused) return play(focused.item.id, focused.node);
+      peers.sort((a,b) => b.weight - a.weight);
+      peers.splice(3);
+    }
+    const round = rounds.get(group);
+    const same = round && peers.length === round.nodes.length && peers.every((v,i) => v.node === round.nodes[i]);
+    const queue = [];
+    for (let i=0; peers.some(p => i < p.item.variants.length); i++) {
+      for (const p of peers) if (i < p.item.variants.length) queue.push(p);
+    }
+    const turn = same ? round.turn % queue.length : 0;
+    const slot = queue[turn];
+    play(slot.item.id, slot.node, false, undefined, () => {
+      rounds.set(group, {nodes:peers.map(v => v.node), turn:turn + 1});
+    });
   }
 
   // Scroll events only reset a cheap timer. No layout reads per frame.
@@ -133,9 +172,11 @@
   window.UrbaMotion = {
     add(item) {
       if (!item.target || !config?.scenes[item.id]) return;
+      item.targets ||= [item.target];
+      item.variants ||= [item.label];
       items.set(item.id, item);
       if (enabled()) build(item);
-      if (observer) observer.observe(item.target);
+      if (observer) for (const target of item.targets) observer.observe(target);
     },
     play, enabled, items, schedule, request, withdraw,
     cancel(id) { if (active?.item.id === id) stop(); },

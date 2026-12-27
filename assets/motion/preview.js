@@ -13,7 +13,7 @@
       </svg>Сцены
     </button>
     <div id="um-choices" hidden>
-      <p>Повторить сцену</p>
+      <p>Выбрать сцену</p>
       <div class="um-menu"></div>
       <button class="um-pause"></button>
       <div class="um-notice" hidden>Анимации отключены в настройках движения</div>
@@ -33,28 +33,55 @@
     pause.hidden = menu.hidden = !motion.enabled();
     bar.querySelector('.um-notice').hidden = motion.enabled();
   }
-  order.forEach((id, i) => {
+  const names = {
+    logo:'Макет сайта', tape:'Скотч', ruler:'Дизайн', graph:'Аналитика',
+    eggs:'Карточка услуги', direct:'Яндекс Директ', crm:'Документы',
+    clip:'Отдел продаж', coffee:'Отчёты', price:'До и после'
+  };
+  function jump(item, target, variant) {
+    toggle(false);
+    trigger.focus({preventScroll:true});
+    motion.choose(true);
+    if (item.tab) document.querySelector('.atelier-tabs [aria-controls="' + item.tab + '"]').click();
+    target.scrollIntoView({block:'center', behavior:'instant', inline:'nearest'});
+    focusTimer = setTimeout(() => {
+      motion.choose(false);
+      if (paused) { paused = false; motion.pause(false); render(); }
+      motion.play(item.id, target, true, variant);
+    }, 240);
+  }
+
+  for (const id of order) {
     const item = motion.items.get(id);
-    if (!item) return;
-    const button = document.createElement('button');
-    const number = document.createElement('small');
-    number.textContent = String(i+1).padStart(2,'0');
-    button.append(number, item.label);
-    button.onclick = () => {
-      toggle(false);
-      trigger.focus({preventScroll:true});
-      motion.choose(true);
-      if (item.tab) document.querySelector('.atelier-tabs [aria-controls="' + item.tab + '"]').click();
-      if (id === 'price') document.querySelector('.markup-switch [data-layout="after"]').click();
-      item.target.scrollIntoView({block:'center', behavior:'instant', inline:'nearest'});
-      focusTimer = setTimeout(() => {
-        motion.choose(false);
-        if (paused) { paused = false; motion.pause(false); render(); }
-        motion.play(id, null, true);
-      }, 240);
-    };
-    menu.append(button);
-  });
+    if (!item) continue;
+    const row = document.createElement('div');
+    row.className = 'um-row';
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label', names[id]);
+    let target = item.target;
+    if (item.targets.length > 1) {
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', names[id]);
+      item.targets.forEach((card, i) => select.add(new Option(card.querySelector('h2').textContent.trim(), i)));
+      target = item.targets[0];
+      select.onchange = () => { target = item.targets[select.selectedIndex]; };
+      row.append(select);
+    } else {
+      const label = document.createElement('span');
+      label.textContent = names[id];
+      row.append(label);
+    }
+    item.variants.forEach((title,i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = i + 1;
+      button.title = title;
+      button.setAttribute('aria-label', (i+1) + '. ' + title);
+      button.onclick = () => jump(item, target, i);
+      row.append(button);
+    });
+    menu.append(row);
+  }
   trigger.onclick = () => toggle(panel.hidden);
   pause.onclick = () => {
     motion.pause(paused = !paused);
