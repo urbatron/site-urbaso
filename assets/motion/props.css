@@ -1,0 +1,36 @@
+/* Moving layers never intercept the original buttons. */
+#su-hero-v2 .um-cutout, .um-arm, .um-lens { display:none; pointer-events:none; }
+#su-hero-v2 .um-cutout.is-moving { display:block; }
+.um-cutout span { position:absolute; inset:0; background: 0 0/100% 100% no-repeat; }
+.um-cutout span:first-child { clip-path:polygon(0 0,38% 0,38% 17%,50% 20%,57% 19%,66% 16%,66% 0,100% 0,100% 100%,0 100%); }
+.um-cutout span:last-child {
+  transform-origin:54% 21%;
+  clip-path:polygon(34% 0,70% 0,70% 17%,66% 19%,60% 24%,52% 25%,42% 20%,34% 19%);
+}
+.um-arm {
+  position:absolute; left:0; right:0; z-index:90; overflow:clip;
+}
+.um-arm img {
+  display:block; position:absolute; height:auto; max-width:none; transform-origin:4.5% 51.8%;
+  filter:drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white) drop-shadow(0 7px 6px #32180b44);
+}
+.markup-fee { position:relative; z-index:1; }
+.um-lens {
+  position:absolute; display:block; left:0; top:0; width:20cqw; aspect-ratio:1; z-index:4;
+  opacity:0; filter: drop-shadow(.6cqw .85cqw .55cqw #311e0740);
+}
+.um-lens i {
+  position:absolute; inset:0; border-radius:50%; border:.88cqw solid #191a1e;
+  background:linear-gradient(125deg,#d2ecff36 9%,#fff8 19%,transparent 20% 27%,#fff6 28%,transparent 35% 64%,#96b7d51a 80%,#fff6);
+  box-shadow:inset 0 0 0 .45cqw #a99679, inset 0 0 1.8cqw #6588ac55, 0 0 0 .22cqw #fff;
+}
+.um-lens b {
+  position:absolute; left:80%; top:81%; width:3.75cqw; height:15cqw; transform-origin:50% 0;
+  transform:rotate(-40deg); border-radius:1cqw 1cqw 2cqw 2cqw;
+  background:linear-gradient(90deg, #121211, #444649 34%, #252626 55%, #1a1918 85%);
+  box-shadow: 0 0 0 .28cqw white;
+}
+.um-lens b::before {
+  content:''; position:absolute; top:-1.45cqw; left:12%; width:76%; height:3.2cqw;
+  background:linear-gradient(90deg,#6e593e,#f9deaa,#948166);
+}

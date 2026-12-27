@@ -1,0 +1,130 @@
+/* The three workshop scenes sit on the existing paper. None is a hit target. */
+.um-prop {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  display: block;
+}
+.um-prop svg { display: block; width: 100%; }
+
+/* A warm pool of light, confined to the dark report. */
+.um-light {
+  inset: 0;
+  background: radial-gradient(ellipse at 68% 32%, #ffcd731f, #f8c56d09 42%, #000c233d 95%);
+}
+.um-lamp {
+  width: 15%;
+  top: -12%;
+  right: -6%;
+  transform-origin: 50% 0;
+  filter: drop-shadow(2px 3px 2px #140b003d);
+}
+.um-audit {
+  width: 104%;
+  left: -2%;
+  transform: rotate(1.5deg);
+  filter: drop-shadow(2px 6px 6px #0f0b0455);
+  background: var(--sheet) center/100% 100% no-repeat;
+}
+.um-audit svg { overflow: visible; font: 635 20px/1 Inter, sans-serif; letter-spacing: -.55px; }
+.um-audit .um-pen { filter: drop-shadow(1px 3px 2px #16120d50); }
+.um-audit .um-hand { font: 685 25px/1 Caveat,cursive; letter-spacing: 0; fill: #003eb9; }
+
+/* Confine the stack to the title strip above the search and Open buttons. */
+.docs-art .docs-head { position: relative; }
+.docs-head .um-files {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  top: -20px;
+  bottom: -7px;
+  left: -4%;
+  width: 108%;
+  container-type: inline-size;
+  font: 620 15px/1.1 Inter, sans-serif;
+  color: #141412;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.um-files i {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  font-style: normal;
+  box-shadow: 1px 3px 7px #29140126, 0 1px 2px #211d131f;
+  background: #fffefa;
+  width: 100%;
+  height: 75%;
+  padding: 0 3.5%;
+  border-radius: 2px;
+  font-size: min(5.2cqw,20px);
+}
+.um-files .um-copy::before {
+  content: "W";
+  display: grid;
+  place-items: center;
+  width: 1.66em;
+  height: 1.8em;
+  margin-right: .55em;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #003eb9 65%, #065aec 65%);
+  font-weight: 720;
+  color: white;
+}
+.um-files .um-copy:nth-child(2) { top: 8%; }
+.um-files .um-copy:nth-child(3) { top: 16%; }
+.um-files .um-copy:nth-child(4) { top: 24%; }
+.um-files .um-edit {
+  top: -29%;
+  right: 0;
+  width: auto;
+  padding: 0 6% 3%;
+  color: #181512;
+  background: var(--sticky) center/100% 100% no-repeat;
+  font: 700 min(7.5cqw,28px)/1 Caveat,cursive;
+  letter-spacing: 0;
+  box-shadow: none;
+  filter: drop-shadow(1px 2px 3px #31231332);
+}
+.um-files .um-signed {
+  top: 5%;
+  height: 91%;
+  width: 44%;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 2.4%;
+  border-top: 2px solid #175f4b;
+  color: #16392e;
+  font-size: min(4.55cqw,18px);
+}
+.um-files .um-signed:last-child { right: 0; width: 54%; }
+.um-signed small {
+  display: block;
+  color: #003eb9;
+  font: 680 min(6.7cqw,24px)/1 Caveat,cursive;
+  letter-spacing: 0;
+}
+
+.um-clip {
+  top: -32px;
+  right: 3%;
+  width: clamp(42px,14%,60px);
+  filter: drop-shadow(1px 2px 1px #12143452);
+}
+.um-coffee svg { overflow: visible; }
+.um-coffee .um-cup,
+.um-coffee .um-crema,
+.um-coffee .um-pie {
+  transform-origin: 80px 72px;
+}
+.um-coffee .um-stain { mix-blend-mode: multiply; }
+.um-coffee .um-cup { filter: drop-shadow(2px 5px 3px #38210c45); }
+@media (max-width: 520px) {
+  .um-lamp { top: -10%; right: -4%; }
+  .um-audit { width: 101%; left: -.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-prop { display: none; }
+}
