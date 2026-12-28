@@ -2,7 +2,11 @@
   'use strict';
   const config = window.URBA_MOTION;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 767px)');
+  const desktop = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+  const control = document.querySelector('.um-toggle');
+  const preference = 'urbaso:motion-off';
+  let muted = false;
+  try { muted = localStorage.getItem(preference) === '1'; } catch {}
   const items = new Map(), next = new WeakMap(), rounds = new Map();
   const supported = 'animate' in Element.prototype && 'IntersectionObserver' in window;
   const quietMs = Math.max(450, Number(config?.waitMs) || 1350);
@@ -12,7 +16,8 @@
   let lastGroup, resumeAt = 0;
   const groupOf = id => ['logo','tape'].includes(id) ? 'hero'
     : ['eggs','ruler','graph'].includes(id) ? 'services' : id;
-  const enabled = () => supported && config?.enabled && !reduced.matches && (!narrow.matches || config.mobile);
+  const available = () => supported && config?.enabled && !reduced.matches && (desktop.matches || config.mobile);
+  const enabled = () => available() && !muted;
   const allowed = () => enabled() && !document.hidden && !paused && !choosing && !touching && !document.querySelector('dialog[open]');
   const build = item => item.run ||= item.setup();
 
@@ -127,7 +132,7 @@
   // Scroll events only reset a cheap timer. No layout reads per frame.
   function schedule() {
     clearTimeout(timer);
-    if (!active && !paused && !choosing && !touching && !document.hidden)
+    if (enabled() && !active && !paused && !choosing && !touching && !document.hidden)
       timer = setTimeout(startAtRest, quietMs);
   }
   function moved() {
@@ -149,13 +154,55 @@
     }
     schedule();
   }, {threshold:[0, .35, .72]});
+  // The template is inert until motion is wanted. Install the styles before
+  // adding any decorative DOM, even on a cold cache.
+  async function loadScenes() {
+    const template = document.getElementById('um-scenes');
+    if (!template) return;
+    const files = template.content;
+    template.remove();
+    const styles = [...files.querySelectorAll('link')].map(link => new Promise(resolve => {
+      link.onload = () => resolve(true);
+      link.onerror = () => resolve(false);
+      document.head.append(link);
+    }));
+    if (!(await Promise.all(styles)).every(Boolean)) return;
+    for (const entry of files.querySelectorAll('script')) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = entry.getAttribute('src');
+      document.head.append(script);
+    }
+  }
   function sync() {
     stop();
-    if (enabled()) for (const item of items.values()) build(item);
+    document.documentElement.classList.toggle('um-enabled', enabled());
+    if (control) {
+      control.hidden = !available() || !desktop.matches;
+      control.querySelector('span').textContent = muted ? 'Включить анимацию' : 'Отключить анимацию';
+    }
+    if (observer) observer.disconnect();
+    if (enabled()) {
+      loadScenes();
+      for (const item of items.values()) {
+        build(item);
+        for (const target of item.targets) observer.observe(target);
+      }
+    }
     document.dispatchEvent(new Event('urbamotion:change'));
     moved();
   }
-  [reduced, narrow].forEach(q => q.addEventListener('change', sync));
+  control?.addEventListener('click', () => {
+    muted = !muted;
+    try { localStorage.setItem(preference, muted ? '1' : '0'); } catch {}
+    sync();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== preference && event.key !== null) return;
+    muted = event.newValue === '1';
+    sync();
+  });
+  [reduced, desktop].forEach(q => q.addEventListener('change', sync));
   window.addEventListener('scroll', moved, {passive:true});
   window.addEventListener('resize', moved, {passive:true});
   for (const type of ['touchstart','touchend','touchcancel']) {
@@ -175,12 +222,15 @@
       item.targets ||= [item.target];
       item.variants ||= [item.label];
       items.set(item.id, item);
-      if (enabled()) build(item);
-      if (observer) for (const target of item.targets) observer.observe(target);
+      if (enabled()) {
+        build(item);
+        for (const target of item.targets) observer.observe(target);
+      }
     },
     play, enabled, items, schedule, request, withdraw,
     cancel(id) { if (active?.item.id === id) stop(); },
     pause(flag) { paused = flag; stop(); moved(); },
     choose(flag) { choosing = flag; stop(); moved(); }
   };
+  sync();
 })();

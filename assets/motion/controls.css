@@ -1,0 +1,36 @@
+/* Keep tab switches and contact controls instant in static mode. */
+html:not(.um-enabled) :is(.su-situations-v1__tab, .su-situations-v1__panel,
+  .su-situations-v1__line, .su-contacts-v1__save, .su-contacts-v1__max) {
+  animation: none;
+  transition: none;
+}
+
+.um-toggle {
+  position: fixed;
+  z-index: 90;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid #25211530;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 2px 8px #2c201012, 0 6px 20px #2c20100a;
+  color: #242323;
+  font: 550 13px/1.25 Inter, sans-serif;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+.um-toggle svg { color: #074bd7; }
+.um-toggle:is(:hover, :focus-visible) { color: #0744cd; border-color: currentColor; }
+.um-toggle:focus-visible { outline: 3px solid #074bd7; outline-offset: 3px; }
+.um-toggle[hidden], body:has(dialog[open]) .um-toggle,
+.um-enabled .um-toggle .um-play, html:not(.um-enabled) .um-toggle .um-pause { display: none; }
+/* The yellow note changes sides at the desktop layout breakpoint. */
+@media (min-width: 1280px) {
+  .um-toggle { left: auto; right: max(16px, env(safe-area-inset-right)); }
+}
+@media print { .um-toggle { display: none; } }

@@ -376,12 +376,18 @@
 }
   </script>
   <link rel="stylesheet" href="/assets/automation/story.css?v=da43ea3df167">
-  <link rel="stylesheet" href="/assets/motion/props.css?v=5ae7bb05e031">
-  <link rel="stylesheet" href="/assets/motion/desk.css?v=91f35bb87361">
-  <link rel="stylesheet" href="/assets/motion/studio.css?v=66eba32576bd">
+  <link rel="stylesheet" href="/assets/motion/controls.css?v=29fff068af26">
 </head>
 <body class="seo-preview">
   <noscript><div><img src="https://mc.yandex.ru/watch/33578164" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <button type="button" class="um-toggle" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+      <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path class="um-pause" d="M7 6.5h2v7H7zm4 0h2v7h-2z"/>
+      <path class="um-play" d="M8 5.8 14 10l-6 4.2z"/>
+    </svg>
+    <span>Отключить анимацию</span>
+  </button>
   <main id="main-content">
     <aside class="opening" aria-label="Ближайший старт проекта" hidden>
       <span class="opening__label" data-opening="label"></span>
@@ -1333,10 +1339,15 @@
   <script src="/assets/ux-preview/desk.js?v=7fc8b2e140eb" defer></script>
   <script src="/assets/seo-preview/preview.js?v=74f436e02945" defer></script>
   <script src="/assets/automation/story.js?v=22eb8aa75525" defer></script>
-  <script defer src="/assets/motion/config.js?v=f74ae832e3a6"></script>
-  <script defer src="/assets/motion/engine.js?v=bc0104be249d"></script>
-  <script defer src="/assets/motion/props.js?v=218fa4516af8"></script>
-  <script defer src="/assets/motion/desk.js?v=f4c4edbfb593"></script>
-  <script defer src="/assets/motion/studio.js?v=619d41e44894"></script>
+  <template id="um-scenes">
+    <link rel="stylesheet" href="/assets/motion/props.css?v=5ae7bb05e031">
+    <link rel="stylesheet" href="/assets/motion/desk.css?v=91f35bb87361">
+    <link rel="stylesheet" href="/assets/motion/studio.css?v=66eba32576bd">
+    <script defer src="/assets/motion/props.js?v=218fa4516af8"></script>
+    <script defer src="/assets/motion/desk.js?v=f4c4edbfb593"></script>
+    <script defer src="/assets/motion/studio.js?v=619d41e44894"></script>
+  </template>
+  <script defer src="/assets/motion/config.js?v=e7c6772d5cc2"></script>
+  <script defer src="/assets/motion/engine.js?v=4e0b3175be01"></script>
 </body>
 </html>
